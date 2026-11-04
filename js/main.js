@@ -1,260 +1,384 @@
 /* ═══════════════════════════════════════════════════════════════
-   DEV.ZAK — Upgraded JavaScript
-   + Custom cursor + Page loader + All original features intact
+   DEV.ZAK — JavaScript principal (V2)
+   Chargé sur toutes les pages : chaque module vérifie la présence
+   de ses éléments avant de s'initialiser.
    ═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
 
-/* ── Page Loader ── */
-function initLoader() {
-  const loader = document.getElementById('dz-loader');
-  if (!loader) return;
-  setTimeout(() => loader.classList.add('hidden'), 1900);
-}
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-/* ── Custom Cursor ── */
-function initCursor() {
-  const cursor = document.getElementById('dz-cursor');
-  if (!cursor || window.matchMedia('(hover:none)').matches) return;
-  const dot  = cursor.querySelector('.dz-cursor-dot');
-  const ring = cursor.querySelector('.dz-cursor-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var I18N_ON = !document.body.hasAttribute('data-i18n-off') && !!window.DZ_I18N;
+  var WA = window.DZ_WA || '22892101969';
 
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.left  = mx + 'px';
-    dot.style.top   = my + 'px';
-  });
+  /* ── Langue ─────────────────────────────────────────────────── */
+  var lang = 'fr';
+  try { var saved = localStorage.getItem('devzak_lang'); if (saved === 'fr' || saved === 'en') lang = saved; } catch (e) { /* stockage indisponible */ }
 
-  (function animateRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px';
-    ring.style.top  = ry + 'px';
-    requestAnimationFrame(animateRing);
-  })();
-
-  document.querySelectorAll('a, button, .service-card, .prop-card, .portfolio-card, .skill-chip, .tech-chip, .hero-card').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-  });
-}
-
-/* ── Translations ── */
-const TRANSLATIONS = {
-  fr: {
-    nav_home: 'Accueil', nav_about: 'À propos', nav_services: 'Services',
-    nav_portfolio: 'Portfolio', nav_propositions: 'Propositions', nav_contact: 'Contact',
-    nav_prop_ia: 'Agent IA', nav_prop_web: 'Développement Web', nav_prop_streaming: 'Logiciel Streaming',
-    nav_cta: 'Démarrer un projet',
-    hero_badge: 'Disponible pour nouveaux projets',
-    hero_title_1: 'Construisons votre', hero_title_2: 'présence numérique', hero_title_3: 'de demain.',
-    hero_typed: ['Développeur Full Stack', 'Expert en Intelligence Artificielle', 'Concepteur d\'Agents IA', 'Consultant Digital', 'Expert en Automatisation'],
-    hero_desc: 'Je conçois des sites web sur mesure, des applications performantes et des agents intelligents qui transforment votre activité — avec précision, élégance et résultats garantis.',
-    hero_btn_primary: 'Voir mes services', hero_btn_secondary: 'Me contacter',
-    stat_1: 'Projets livrés', stat_2: 'Ans d\'expérience', stat_3: 'Clients satisfaits', stat_4: 'Technologies',
-    services_tag: 'Expertise',
-    services_subtitle: 'Du développement web à l\'intelligence artificielle — je couvre l\'intégralité de votre transformation digitale.',
-    about_tag: 'À propos', about_title: 'Technologie & passion au service de vos projets',
-    about_desc: 'Je suis Oumate Razakou, développeur Full Stack et expert en Intelligence Artificielle basé à Lomé, Togo. Depuis plusieurs années, je conçois des solutions numériques innovantes pour les structures qui veulent prendre une longueur d\'avance dans leur transformation digitale.',
-    about_vision: 'Ma vision est simple : chaque structure, quelle que soit sa taille ou son secteur, mérite des outils numériques de qualité professionnelle. Je mets cette expertise au service de vos ambitions.',
-    portfolio_tag: 'Portfolio',
-    props_tag: 'Propositions', props_title: 'Mes offres de services détaillées',
-    props_subtitle: 'Consultez mes propositions complètes pour chaque domaine d\'expertise. Chaque document présente les fonctionnalités, avantages et conditions de chaque service.',
-    contact_tag: 'Contact', contact_title: 'Démarrons votre projet',
-    contact_subtitle: 'Décrivez votre projet et je vous réponds sous 24h avec une analyse personnalisée.',
-    form_name: 'Nom complet', form_email: 'Adresse email', form_phone: 'Téléphone / WhatsApp',
-    form_service: 'Service souhaité', form_message: 'Décrivez votre projet', form_submit: 'Envoyer le message',
-    form_ph_name: 'Votre nom', form_ph_email: 'votre@email.com', form_ph_phone: '+228 XX XX XX XX',
-    form_ph_message: 'Décrivez votre projet, vos besoins, votre budget...',
-    footer_desc: 'Développeur Full Stack & Expert IA basé à Lomé, Togo. Je crée des solutions numériques sur mesure pour les structures ambitieuses.',
-    footer_nav: 'Navigation', footer_services_title: 'Services', footer_contact_title: 'Contact',
-    cta_title: 'Prêt à transformer votre présence numérique ?',
-    cta_sub: 'Un entretien découverte gratuit pour analyser vos besoins et définir la solution idéale.',
-    cta_btn: 'Réserver un entretien gratuit',
-  },
-  en: {
-    nav_home: 'Home', nav_about: 'About', nav_services: 'Services',
-    nav_portfolio: 'Portfolio', nav_propositions: 'Proposals', nav_contact: 'Contact',
-    nav_prop_ia: 'AI Agent', nav_prop_web: 'Web Development', nav_prop_streaming: 'Streaming Software',
-    nav_cta: 'Start a project',
-    hero_badge: 'Available for new projects',
-    hero_title_1: 'Let\'s build your', hero_title_2: 'digital presence', hero_title_3: 'of tomorrow.',
-    hero_typed: ['Full Stack Developer', 'Artificial Intelligence Expert', 'AI Agent Designer', 'Digital Consultant', 'Automation Expert'],
-    hero_desc: 'I design custom websites, high-performance applications and intelligent agents that transform your business — with precision, elegance and guaranteed results.',
-    hero_btn_primary: 'See my services', hero_btn_secondary: 'Contact me',
-    stat_1: 'Projects delivered', stat_2: 'Years experience', stat_3: 'Happy clients', stat_4: 'Technologies',
-    services_tag: 'Expertise',
-    services_subtitle: 'From web development to artificial intelligence — I cover your entire digital transformation.',
-    about_tag: 'About', about_title: 'Technology & passion serving your projects',
-    about_desc: 'I am Oumate Razakou, Full Stack developer and AI expert based in Lomé, Togo. For several years, I have been designing innovative digital solutions for businesses that want to stay ahead in their digital transformation.',
-    about_vision: 'My vision is simple: every structure, regardless of its size or sector, deserves professional-quality digital tools. I put this expertise at the service of your ambitions.',
-    portfolio_tag: 'Portfolio',
-    props_tag: 'Proposals', props_title: 'My detailed service proposals',
-    props_subtitle: 'Browse my complete proposals for each area of expertise. Each document presents features, benefits and conditions for each service.',
-    contact_tag: 'Contact', contact_title: 'Let\'s start your project',
-    contact_subtitle: 'Describe your project and I\'ll respond within 24h with a personalized analysis.',
-    form_name: 'Full name', form_email: 'Email address', form_phone: 'Phone / WhatsApp',
-    form_service: 'Desired service', form_message: 'Describe your project', form_submit: 'Send message',
-    form_ph_name: 'Your name', form_ph_email: 'your@email.com', form_ph_phone: '+228 XX XX XX XX',
-    form_ph_message: 'Describe your project, needs, budget...',
-    footer_desc: 'Full Stack Developer & AI Expert based in Lomé, Togo. I create custom digital solutions for ambitious businesses.',
-    footer_nav: 'Navigation', footer_services_title: 'Services', footer_contact_title: 'Contact',
-    cta_title: 'Ready to transform your digital presence?',
-    cta_sub: 'A free discovery meeting to analyze your needs and define the ideal solution.',
-    cta_btn: 'Book a free meeting',
+  function t(key) {
+    var d = window.DZ_I18N;
+    if (!d) return key;
+    if (d[lang] && d[lang][key] !== undefined) return d[lang][key];
+    return (d.fr && d.fr[key] !== undefined) ? d.fr[key] : key;
   }
-};
 
-let currentLang = localStorage.getItem('devzak_lang') || 'fr';
-function t(key) { return TRANSLATIONS[currentLang][key] || TRANSLATIONS['fr'][key] || key; }
-function applyTranslations() {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const val = t(el.getAttribute('data-i18n'));
-    if (val) { el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' ? el.placeholder = val : el.textContent = val; }
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
-  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang));
-  document.documentElement.lang = currentLang;
-  if (window._typedInstance) { window._typedInstance.destroy(); initTyped(); }
-}
-function setLang(lang) { currentLang = lang; localStorage.setItem('devzak_lang', lang); applyTranslations(); }
+  function applyTranslations() {
+    if (!I18N_ON) return;
+    $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    $$('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    $$('[data-i18n-label]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-label'))); });
+    $$('.lang-btn').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.documentElement.lang = lang;
+    startTyped();
+    renderEstimate();
+  }
 
-/* ── Particles Canvas ── */
-function initParticles(canvasId) {
-  const canvas = document.getElementById(canvasId);
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let width, height, particles = [], mouse = { x: null, y: null };
-  const PARTICLE_COUNT = 80, MAX_DIST = 130;
-  function resize() { width = canvas.width = canvas.offsetWidth; height = canvas.height = canvas.offsetHeight; }
-  class Particle {
-    constructor() { this.reset(); }
-    reset() { this.x = Math.random()*width; this.y = Math.random()*height; this.vx = (Math.random()-.5)*.5; this.vy = (Math.random()-.5)*.5; this.r = Math.random()*2.5+1; this.alpha = Math.random()*.6+.2; this.color = Math.random()>.5 ? '26,86,219' : '6,182,212'; }
-    update() {
-      this.x += this.vx; this.y += this.vy;
-      if (this.x < 0 || this.x > width) this.vx *= -1;
-      if (this.y < 0 || this.y > height) this.vy *= -1;
-      if (mouse.x) { const dx=this.x-mouse.x, dy=this.y-mouse.y, dist=Math.sqrt(dx*dx+dy*dy); if(dist<80){this.x+=dx*.03;this.y+=dy*.03;} }
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem('devzak_lang', l); } catch (e) { /* ignore */ }
+    applyTranslations();
+  }
+
+  /* ── Loader ─────────────────────────────────────────────────── */
+  function initLoader() {
+    var loader = $('#dz-loader');
+    if (!loader) return;
+    var done = false;
+    var hide = function () { if (done) return; done = true; loader.classList.add('hidden'); };
+    var start = Date.now();
+    window.addEventListener('load', function () { setTimeout(hide, Math.max(0, 700 - (Date.now() - start))); });
+    setTimeout(hide, 2500);
+  }
+
+  /* ── Curseur personnalisé (souris uniquement) ───────────────── */
+  function initCursor() {
+    var cursor = $('#dz-cursor');
+    if (!cursor || !finePointer || reduceMotion) return;
+    var dot = $('.dz-cursor-dot', cursor), ring = $('.dz-cursor-ring', cursor);
+    var mx = -100, my = -100, rx = -100, ry = -100;
+    document.body.classList.add('has-cursor');
+    document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; }, { passive: true });
+    (function loop() { rx += (mx - rx) * 0.14; ry += (my - ry) * 0.14; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
+    var sel = 'a, button, summary, label, input, select, textarea, .hero-card, .service-card, .chip';
+    document.addEventListener('mouseover', function (e) { if (e.target.closest && e.target.closest(sel)) document.body.classList.add('cursor-hover'); });
+    document.addEventListener('mouseout', function (e) { if (e.target.closest && e.target.closest(sel)) document.body.classList.remove('cursor-hover'); });
+  }
+
+  /* ── Particules du hero (pausées hors écran / onglet masqué) ── */
+  function initParticles() {
+    var canvas = $('#particles-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), parts = [], mouse = { x: null, y: null };
+    var running = false, visible = true;
+    var MAX_DIST = 130;
+
+    function resize() {
+      w = canvas.offsetWidth; h = canvas.offsetHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = w < 700 ? 34 : 70;
+      while (parts.length < count) parts.push(spawn());
+      parts.length = count;
     }
-    draw() { ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fillStyle=`rgba(${this.color},${this.alpha})`; ctx.fill(); }
-  }
-  function drawLines() {
-    for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++) {
-      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y, dist=Math.sqrt(dx*dx+dy*dy);
-      if(dist<MAX_DIST) { ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.strokeStyle=`rgba(26,86,219,${(1-dist/MAX_DIST)*.25})`; ctx.lineWidth=.8; ctx.stroke(); }
+    function spawn() {
+      return { x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
+               r: Math.random() * 2.2 + 0.8, a: Math.random() * 0.6 + 0.2, c: Math.random() > 0.5 ? '59,130,246' : '6,182,212' };
     }
-  }
-  function animate() { ctx.clearRect(0,0,width,height); particles.forEach(p=>{p.update();p.draw();}); drawLines(); requestAnimationFrame(animate); }
-  resize(); for(let i=0;i<PARTICLE_COUNT;i++) particles.push(new Particle()); animate();
-  window.addEventListener('resize', resize);
-  canvas.addEventListener('mousemove', e => { const r=canvas.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
-  canvas.addEventListener('mouseleave', () => { mouse.x=null; mouse.y=null; });
-}
-
-/* ── Typed Text ── */
-function initTyped() {
-  const el = document.getElementById('typed-text');
-  if (!el) return;
-  const strings = t('hero_typed');
-  let si=0, ci=0, deleting=false, paused=false;
-  function type() {
-    const current = strings[si];
-    if (paused) { setTimeout(type, 1800); paused=false; return; }
-    if (!deleting) { el.textContent=current.slice(0,ci+1); ci++; if(ci===current.length){paused=true;deleting=true;} setTimeout(type,90); }
-    else { el.textContent=current.slice(0,ci-1); ci--; if(ci===0){deleting=false;si=(si+1)%strings.length;} setTimeout(type,45); }
-  }
-  window._typedInstance = { destroy: () => {} }; type();
-}
-
-/* ── Scroll Reveal ── */
-function initReveal() {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);} });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-}
-
-/* ── Navbar scroll ── */
-function initNavbar() {
-  const nav = document.querySelector('.navbar');
-  if (!nav) return;
-  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
-}
-
-/* ── Active nav link ── */
-function setActiveNav() {
-  const path = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === path || (path==='' && a.getAttribute('href')==='index.html')));
-}
-
-/* ── Mobile nav ── */
-function initMobileNav() {
-  const btn = document.getElementById('nav-hamburger');
-  const nav = document.getElementById('mobile-nav');
-  const close = document.getElementById('mobile-nav-close');
-  if (!btn || !nav) return;
-  btn.addEventListener('click', () => { btn.classList.add('open'); nav.classList.add('open'); document.body.style.overflow='hidden'; });
-  if (close) close.addEventListener('click', () => { btn.classList.remove('open'); nav.classList.remove('open'); document.body.style.overflow=''; });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { btn.classList.remove('open'); nav.classList.remove('open'); document.body.style.overflow=''; }));
-}
-
-/* ── Smooth counters ── */
-function animateCounters() {
-  document.querySelectorAll('.stat-num').forEach(el => {
-    const target = parseInt(el.getAttribute('data-target') || el.textContent);
-    const suffix = el.getAttribute('data-suffix') || '';
-    let current = 0; const step = target/60;
-    const obs = new IntersectionObserver(([entry]) => {
-      if(entry.isIntersecting) {
-        const timer = setInterval(() => { current=Math.min(current+step,target); el.textContent=Math.floor(current)+suffix; if(current>=target)clearInterval(timer); },25);
-        obs.unobserve(el);
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      var i, j, p, q, dx, dy, d;
+      for (i = 0; i < parts.length; i++) {
+        p = parts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        if (mouse.x !== null) { dx = p.x - mouse.x; dy = p.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy); if (d < 90) { p.x += dx * 0.03; p.y += dy * 0.03; } }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fillStyle = 'rgba(' + p.c + ',' + p.a + ')'; ctx.fill();
       }
-    }, { threshold: 0.5 });
-    obs.observe(el);
-  });
-}
-
-/* ── Contact form → WhatsApp ── */
-function initContactForm() {
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const btn = form.querySelector('button[type=submit]');
-    const name    = (form.querySelector('[name=name]')?.value    || '').trim();
-    const email   = (form.querySelector('[name=email]')?.value   || '').trim();
-    const phone   = (form.querySelector('[name=phone]')?.value   || '').trim();
-    const service = (form.querySelector('[name=service]')?.value || '').trim();
-    const message = (form.querySelector('[name=message]')?.value || '').trim();
-    if (!name || !email || !message) {
-      btn.textContent = currentLang==='fr' ? 'Remplissez les champs requis' : 'Fill required fields';
-      btn.style.background='#EA580C';
-      setTimeout(() => { btn.textContent=t('form_submit'); btn.style.background=''; }, 2500);
-      return;
+      for (i = 0; i < parts.length; i++) {
+        for (j = i + 1; j < parts.length; j++) {
+          p = parts[i]; q = parts[j]; dx = p.x - q.x; dy = p.y - q.y; d = Math.sqrt(dx * dx + dy * dy);
+          if (d < MAX_DIST) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.strokeStyle = 'rgba(59,130,246,' + ((1 - d / MAX_DIST) * 0.25) + ')'; ctx.lineWidth = 0.8; ctx.stroke(); }
+        }
+      }
+      if (running) requestAnimationFrame(frame);
     }
-    const serviceLabels = { web: currentLang==='fr'?'Développement Web':'Web Development', ia: currentLang==='fr'?'Agent IA':'AI Agent', streaming:'Logiciel Streaming', marketing:'Marketing Digital', conseil: currentLang==='fr'?'Conseil Digital':'Digital Consulting', autre: currentLang==='fr'?'Autre':'Other' };
-    const serviceLabel = service ? (serviceLabels[service]||service) : (currentLang==='fr'?'Non précisé':'Not specified');
-    const waMessage = currentLang==='fr'
-      ? `*Nouveau message depuis Dev.zak*\n\n*Nom :* ${name}\n*Email :* ${email}\n*Téléphone :* ${phone||'Non renseigné'}\n*Service :* ${serviceLabel}\n\n*Message :*\n${message}`
-      : `*New message from Dev.zak*\n\n*Name:* ${name}\n*Email:* ${email}\n*Phone:* ${phone||'Not provided'}\n*Service:* ${serviceLabel}\n\n*Message:*\n${message}`;
-    window.open(`https://wa.me/22892101969?text=${encodeURIComponent(waMessage)}`, '_blank', 'noopener,noreferrer');
-    btn.textContent = currentLang==='fr' ? 'Redirection WhatsApp...' : 'Opening WhatsApp...';
-    btn.style.background='#16A34A';
-    setTimeout(() => { btn.textContent=t('form_submit'); btn.style.background=''; form.reset(); }, 3000);
-  });
-}
+    function sync() {
+      var should = visible && !document.hidden && !reduceMotion;
+      if (should && !running) { running = true; requestAnimationFrame(frame); }
+      else if (!should) { running = false; }
+    }
+    resize();
+    if (reduceMotion) { frame(); } else { sync(); }
+    window.addEventListener('resize', function () { resize(); if (reduceMotion) frame(); }, { passive: true });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }).observe(canvas);
+    }
+    canvas.parentElement.addEventListener('mousemove', function (e) { var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, { passive: true });
+    canvas.parentElement.addEventListener('mouseleave', function () { mouse.x = null; mouse.y = null; });
+  }
 
-/* ── Init ── */
-document.addEventListener('DOMContentLoaded', () => {
-  initLoader();
-  initCursor();
-  initNavbar();
-  initReveal();
-  setActiveNav();
-  initMobileNav();
-  animateCounters();
-  initContactForm();
-  applyTranslations();
-  initParticles('particles-canvas');
-  initTyped();
-  document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang'))));
-});
+  /* ── Texte dactylographié ───────────────────────────────────── */
+  var typedToken = 0;
+  function startTyped() {
+    var el = $('#typed-text');
+    if (!el || !window.DZ_I18N) return;
+    var strings = t('typed');
+    if (!Array.isArray(strings)) return;
+    var token = ++typedToken;
+    if (reduceMotion) { el.textContent = strings[0]; return; }
+    var si = 0, ci = 0, del = false;
+    (function tick() {
+      if (token !== typedToken) return;
+      var cur = strings[si], delay = del ? 38 : 80;
+      if (!del) { ci++; el.textContent = cur.slice(0, ci); if (ci === cur.length) { del = true; delay = 1700; } }
+      else { ci--; el.textContent = cur.slice(0, ci); if (ci === 0) { del = false; si = (si + 1) % strings.length; delay = 350; } }
+      setTimeout(tick, delay);
+    })();
+  }
+
+  /* ── Apparition au défilement ───────────────────────────────── */
+  function initReveal() {
+    var els = $$('.reveal, .reveal-left, .reveal-right');
+    if (!els.length) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('visible'); }); return; }
+    var idx = 0;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, i = idx++ % 4;
+        el.style.transitionDelay = (i * 70) + 'ms';
+        el.classList.add('visible');
+        setTimeout(function () { el.style.transitionDelay = ''; }, 1000);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { obs.observe(e); });
+  }
+
+  /* ── Barre de navigation, progression, retour en haut ───────── */
+  function initScroll() {
+    var nav = $('.navbar'), prog = $('.scroll-progress span'), top = $('#to-top');
+    var ticking = false;
+    function update() {
+      var y = window.scrollY || document.documentElement.scrollTop;
+      if (nav) nav.classList.toggle('scrolled', y > 30);
+      if (top) top.classList.toggle('show', y > 700);
+      if (prog) {
+        var total = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.transform = 'scaleX(' + (total > 0 ? Math.min(y / total, 1) : 0) + ')';
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+    if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+  }
+
+  /* ── Lien actif selon la section visible (accueil) ──────────── */
+  function initScrollSpy() {
+    if (!document.body.classList.contains('home') || !('IntersectionObserver' in window)) return;
+    var map = {};
+    $$('.nav-links a[href^="#"]').forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        $$('.nav-links a.active').forEach(function (a) { a.classList.remove('active'); });
+        var id = en.target.id;
+        var link = map[id] || (id === 'services' || id === 'why' ? map.services : null) || (id === 'estimate' ? map.contact : null);
+        if (link) link.classList.add('active');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach(function (s) { obs.observe(s); });
+  }
+
+  /* ── Menu mobile + méga-menu ────────────────────────────────── */
+  function initNavMenus() {
+    var btn = $('#nav-hamburger'), nav = $('#mobile-nav'), close = $('#mobile-nav-close');
+    function setOpen(open) {
+      if (!btn || !nav) return;
+      btn.classList.toggle('open', open); nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open && close) close.focus(); else if (!open) btn.focus({ preventScroll: true });
+    }
+    if (btn && nav) {
+      btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+      if (close) close.addEventListener('click', function () { setOpen(false); });
+      $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { btn.classList.remove('open'); nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }); });
+    }
+    var dd = $('.nav-dropdown'), ddBtn = dd && $('.nav-dropdown-btn', dd);
+    if (dd && ddBtn) {
+      ddBtn.addEventListener('click', function (e) { e.stopPropagation(); var o = dd.classList.toggle('open'); ddBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+      document.addEventListener('click', function (e) { if (!dd.contains(e.target)) { dd.classList.remove('open'); ddBtn.setAttribute('aria-expanded', 'false'); } });
+      $$('a', dd).forEach(function (a) { a.addEventListener('click', function () { dd.classList.remove('open'); }); });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (nav && nav.classList.contains('open')) setOpen(false);
+      if (dd && dd.classList.contains('open')) { dd.classList.remove('open'); if (ddBtn) { ddBtn.setAttribute('aria-expanded', 'false'); ddBtn.focus(); } }
+    });
+  }
+
+  /* ── Compteurs animés ───────────────────────────────────────── */
+  function initCounters() {
+    var els = $$('.stat-num[data-target]');
+    if (!els.length) return;
+    function run(el) {
+      var target = parseInt(el.getAttribute('data-target'), 10), suffix = el.getAttribute('data-suffix') || '';
+      if (reduceMotion) { el.textContent = target + suffix; return; }
+      var dur = 1400, t0 = null;
+      (function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    }
+    if (!('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { run(en.target); obs.unobserve(en.target); } });
+    }, { threshold: 0.5 });
+    els.forEach(function (el) { obs.observe(el); });
+  }
+
+  /* ── Filtre des services ────────────────────────────────────── */
+  function initFilter() {
+    var bar = $('.filter-bar'), grid = $('#services-grid');
+    if (!bar || !grid) return;
+    var cards = $$('.service-card', grid);
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('.filter-btn');
+      if (!b) return;
+      $$('.filter-btn', bar).forEach(function (x) { x.classList.toggle('active', x === b); });
+      var f = b.getAttribute('data-filter');
+      cards.forEach(function (c) {
+        var show = f === 'all' || c.getAttribute('data-cat') === f;
+        c.hidden = !show;
+        if (show) { c.classList.add('visible'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+      });
+    });
+  }
+
+  /* ── Effets d'inclinaison et boutons magnétiques ────────────── */
+  function initTilt() {
+    if (!finePointer || reduceMotion) return;
+    $$('.service-card, .why-card, .portfolio-card').forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'perspective(900px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg) translateY(-5px)';
+      });
+      el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    });
+    $$('.magnetic').forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.25).toFixed(1) + 'px)';
+      });
+      el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  /* ── Configurateur de projet → WhatsApp ─────────────────────── */
+  var estForm = null;
+  function estimateMessage() {
+    if (!estForm) return { lines: [], text: '' };
+    var services = $$('input[name="est-service"]:checked', estForm).map(function (i) { return t('opt_' + i.value); });
+    var timeInput = $('input[name="est-time"]:checked', estForm);
+    var time = timeInput ? t('est_t' + timeInput.value) : '';
+    var org = ($('#est-org') || {}).value || '';
+    org = org.trim();
+    var fr = lang === 'fr';
+    var text = (fr ? 'Bonjour Dev.zak, je souhaite un devis.\n\n*Projet :* ' : 'Hello Dev.zak, I would like a quote.\n\n*Project:* ') + services.join(', ') +
+      '\n*' + (fr ? 'Échéance' : 'Timeline') + ' :* ' + time + (org ? '\n*' + (fr ? 'Structure' : 'Business') + ' :* ' + org : '');
+    var lines = services.slice();
+    if (services.length) { if (time) lines.push(time); if (org) lines.push(org); }
+    return { lines: lines, count: services.length, text: text };
+  }
+  function renderEstimate() {
+    var list = $('#est-list'), empty = $('#est-empty'), send = $('#est-send');
+    if (!estForm || !list) return;
+    var m = estimateMessage();
+    list.innerHTML = '';
+    m.lines.forEach(function (l) { var li = document.createElement('li'); li.textContent = l; list.appendChild(li); });
+    var has = m.count > 0;
+    if (empty) empty.style.display = has ? 'none' : 'block';
+    if (send) {
+      send.setAttribute('aria-disabled', has ? 'false' : 'true');
+      send.href = has ? 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m.text) : 'https://wa.me/' + WA;
+    }
+  }
+  function initEstimate() {
+    estForm = $('#est-form');
+    if (!estForm) return;
+    estForm.addEventListener('change', renderEstimate);
+    estForm.addEventListener('input', renderEstimate);
+    var send = $('#est-send');
+    if (send) send.addEventListener('click', function (e) {
+      if (send.getAttribute('aria-disabled') === 'true') {
+        e.preventDefault();
+        var em = $('#est-empty'); if (em) { em.style.color = '#FCA5A5'; setTimeout(function () { em.style.color = ''; }, 1800); }
+      }
+    });
+    renderEstimate();
+  }
+
+  /* ── Formulaire de contact → WhatsApp ───────────────────────── */
+  function initContactForm() {
+    var form = $('#contact-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = $('button[type=submit]', form);
+      var v = function (n) { var el = form.elements[n]; return el ? el.value.trim() : ''; };
+      var name = v('name'), email = v('email'), phone = v('phone'), service = v('service'), message = v('message');
+      var fr = lang === 'fr';
+      var flash = function (txt, color) {
+        btn.textContent = txt; btn.style.background = color;
+        setTimeout(function () { btn.textContent = t('form_submit'); btn.style.background = ''; }, 2600);
+      };
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || !emailOk || !message) { flash(t('form_required'), '#EA580C'); (!name ? form.elements.name : !emailOk ? form.elements.email : form.elements.message).focus(); return; }
+      var label = service ? t('opt_' + service) : (fr ? 'Non précisé' : 'Not specified');
+      var text = fr
+        ? '*Nouveau message depuis Dev.zak*\n\n*Nom :* ' + name + '\n*E-mail :* ' + email + '\n*Téléphone :* ' + (phone || 'Non renseigné') + '\n*Service :* ' + label + '\n\n*Message :*\n' + message
+        : '*New message from Dev.zak*\n\n*Name:* ' + name + '\n*Email:* ' + email + '\n*Phone:* ' + (phone || 'Not provided') + '\n*Service:* ' + label + '\n\n*Message:*\n' + message;
+      var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+      var win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) window.location.href = url;
+      flash(t('form_redirect'), '#16A34A');
+      setTimeout(function () { form.reset(); }, 3000);
+    });
+  }
+
+  /* ── Initialisation ─────────────────────────────────────────── */
+  document.addEventListener('DOMContentLoaded', function () {
+    initLoader();
+    initCursor();
+    initScroll();
+    initScrollSpy();
+    initNavMenus();
+    initReveal();
+    initCounters();
+    initFilter();
+    initTilt();
+    initEstimate();
+    initContactForm();
+    initParticles();
+    if (I18N_ON) {
+      $$('.lang-btn').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+      applyTranslations();
+    } else {
+      startTyped();
+    }
+  });
+})();

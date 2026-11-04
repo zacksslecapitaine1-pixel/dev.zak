@@ -1,0 +1,22 @@
+{
+  "name": "Dev.zak — Oumate Razakou",
+  "short_name": "Dev.zak",
+  "description": "Sites web, logiciels, applications et agents IA à Lomé, Togo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A1628",
+  "theme_color": "#0A1628",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/mark.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    }
+  ]
+}
