@@ -1,6 +1,12 @@
 [build]
   publish = "."
 
+# L'ancienne page « streaming » n'existe plus : elle est remplacée par l'écran d'accueil TV.
+[[redirects]]
+  from = "/propositions/streaming.html"
+  to = "/services/ecran-accueil-tv.html"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -13,3 +19,13 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

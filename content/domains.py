@@ -1,0 +1,128 @@
+"""Les domaines de l'univers Dev.zak.
+
+Chaque domaine alimente un bâtiment de la scène, une page dédiée et la démonstration.
+Les textes sont des couples (français, anglais). Les articles de démonstration sont fictifs.
+"""
+
+DOMAINS = [
+    {
+        "id": "commerce", "sample": ("Votre boutique", "Your shop"), "short": ("Boutiques", "Shops"), "color": "#F2643D", "slug": "commerce",
+        "name": ("Commerces et boutiques", "Shops and retail"),
+        "headline": ("Votre boutique vend même quand le rideau est baissé", "Your shop keeps selling after closing time"),
+        "text": ("Catalogue en ligne, paiement mobile et caisse reliés au même stock. Un article vendu sur le site disparaît aussitôt du rayon dans votre logiciel.",
+                 "Online catalogue, mobile payment and till share one stock. An item sold on the website is deducted in your software right away."),
+        "solutions": [
+            (("Boutique en ligne", "Online store"), ("Photos, variantes, panier, commande par WhatsApp et livraison par quartier.", "Photos, variants, cart, WhatsApp orders and delivery by area.")),
+            (("Caisse et stock", "Till and stock"), ("Encaissement au comptoir, alertes de rupture, inventaire et bénéfice par article.", "Counter sales, low-stock alerts, inventory and margin per item.")),
+            (("Relances automatiques", "Automatic follow-ups"), ("Confirmation de commande, nouveautés envoyées à vos clients fidèles.", "Order confirmations and news sent to loyal customers.")),
+        ],
+        "services": ["boutique-en-ligne", "logiciel-de-gestion", "automatisation"],
+        "verb": ("Commander", "Order"), "unit": ("en stock", "in stock"),
+        "items": [("Sac en cuir", "Leather bag", 18000, 9), ("Baskets blanches", "White sneakers", 25000, 6), ("Montre classique", "Classic watch", 32000, 4), ("Parfum 50 ml", "Perfume 50 ml", 12500, 12)],
+    },
+    {
+        "id": "restaurant", "sample": ("Votre restaurant", "Your restaurant"), "short": ("Restaurants", "Restaurants"), "color": "#D9304C", "slug": "restaurant",
+        "name": ("Restaurants et bars", "Restaurants and bars"),
+        "headline": ("La commande part en cuisine avant que le client se lève", "The order reaches the kitchen before the guest stands up"),
+        "text": ("Menu sur téléphone, réservation de table et commandes à emporter. La cuisine, la caisse et les courses du lendemain suivent le même fil.",
+                 "Phone menu, table booking and takeaway orders. Kitchen, till and tomorrow's shopping follow the same thread."),
+        "solutions": [
+            (("Menu et réservation en ligne", "Online menu and booking"), ("Carte avec photos, plats du jour, table réservée en quelques touches.", "Menu with photos, daily specials, table booked in a few taps.")),
+            (("Salle, cuisine et caisse", "Floor, kitchen and till"), ("Commandes par table, tickets en cuisine, recettes de la journée.", "Orders per table, kitchen tickets, daily takings.")),
+            (("Agent de réservation", "Booking agent"), ("Les messages reçus le soir obtiennent une réponse et une table.", "Evening messages get an answer and a table.")),
+        ],
+        "services": ["site-vitrine", "logiciel-de-gestion", "agent-ia"],
+        "verb": ("Commander", "Order"), "unit": ("portions", "portions"),
+        "items": [("Poulet braisé", "Grilled chicken", 4500, 14), ("Riz au gras", "Jollof rice", 2500, 20), ("Poisson du jour", "Catch of the day", 5500, 6), ("Jus de bissap", "Hibiscus juice", 700, 30)],
+    },
+    {
+        "id": "hotel", "sample": ("Votre hôtel", "Your hotel"), "short": ("Hôtels", "Hotels"), "color": "#5B5BE6", "slug": "hotel",
+        "name": ("Hôtels et résidences", "Hotels and residences"),
+        "headline": ("Chaque chambre libre se réserve depuis le monde entier", "Every free room can be booked from anywhere"),
+        "text": ("Site avec photos et disponibilités, planning des chambres, arrivées, départs et notes clients dans un seul écran à la réception.",
+                 "Website with photos and availability, room planning, arrivals, departures and guest bills on one reception screen."),
+        "solutions": [
+            (("Réservation en ligne", "Online booking"), ("Dates, type de chambre, acompte par mobile money ou carte.", "Dates, room type, deposit by mobile money or card.")),
+            (("Gestion hôtelière", "Hotel management"), ("Planning, ménage, facturation et taux de remplissage.", "Planning, housekeeping, billing and occupancy.")),
+            (("Écran d'accueil TV", "TV welcome screen"), ("Bienvenue, services et commandes depuis la télé de la chambre.", "Welcome, services and orders from the room TV.")),
+        ],
+        "services": ["site-web-dynamique", "logiciel-de-gestion", "ecran-accueil-tv"],
+        "verb": ("Réserver", "Book"), "unit": ("chambres libres", "rooms free"),
+        "items": [("Chambre confort", "Comfort room", 20000, 8), ("Chambre climatisée", "Air-conditioned room", 28000, 5), ("Suite famille", "Family suite", 45000, 2), ("Petit-déjeuner", "Breakfast", 3000, 25)],
+    },
+    {
+        "id": "beaute", "sample": ("Votre salon", "Your salon"), "short": ("Beauté", "Beauty"), "color": "#D6468F", "slug": "beaute",
+        "name": ("Salons et instituts de beauté", "Salons and beauty institutes"),
+        "headline": ("L'agenda se remplit pendant que vos mains travaillent", "The diary fills up while your hands are busy"),
+        "text": ("Prise de rendez-vous en ligne, fiches clientes, forfaits et produits vendus. Le rappel part tout seul la veille.",
+                 "Online appointments, client records, packages and products sold. The reminder goes out by itself the day before."),
+        "solutions": [
+            (("Site et rendez-vous", "Website and appointments"), ("Catalogue des soins, avant et après, créneaux libres.", "Treatment list, before and after, free slots.")),
+            (("Logiciel de salon", "Salon software"), ("Clientes, prestations, commissions du personnel et stock des produits.", "Clients, treatments, staff commissions and product stock.")),
+            (("Rappels automatiques", "Automatic reminders"), ("Moins d'oublis grâce aux messages avant le rendez-vous.", "Fewer no-shows thanks to messages before the visit.")),
+        ],
+        "services": ["site-vitrine", "logiciel-de-gestion", "automatisation"],
+        "verb": ("Prendre rendez-vous", "Book a slot"), "unit": ("créneaux", "slots"),
+        "items": [("Tresses", "Braids", 8000, 6), ("Soin du visage", "Facial", 12000, 4), ("Manucure", "Manicure", 5000, 9), ("Massage 1 h", "1 h massage", 15000, 3)],
+    },
+    {
+        "id": "ecole", "sample": ("Votre école", "Your school"), "short": ("Écoles", "Schools"), "color": "#21925A", "slug": "ecole",
+        "name": ("Écoles et centres de formation", "Schools and training centres"),
+        "headline": ("Inscriptions, scolarité et parents au même endroit", "Enrolment, fees and parents in one place"),
+        "text": ("Un portail pour les familles et un logiciel pour l'administration : classes, paiements échelonnés, notes et annonces.",
+                 "A portal for families and software for the office: classes, instalments, grades and announcements."),
+        "solutions": [
+            (("Portail de l'école", "School portal"), ("Actualités, inscriptions en ligne et espace parents.", "News, online enrolment and parent area.")),
+            (("Gestion de la scolarité", "School administration"), ("Élèves, frais payés et restants, bulletins et listes.", "Students, fees paid and due, reports and lists.")),
+            (("Messages aux familles", "Messages to families"), ("Absences, réunions et rappels envoyés automatiquement.", "Absences, meetings and reminders sent automatically.")),
+        ],
+        "services": ["site-web-dynamique", "logiciel-entreprise", "application-mobile"],
+        "verb": ("S'inscrire", "Enrol"), "unit": ("places", "seats"),
+        "items": [("Anglais débutant", "Beginner English", 25000, 12), ("Informatique", "Computer skills", 30000, 8), ("Cours du soir", "Evening class", 15000, 15), ("Stage de vacances", "Holiday camp", 20000, 5)],
+    },
+    {
+        "id": "auto", "sample": ("Votre auto-école", "Your driving school"), "short": ("Auto", "Auto"), "color": "#E89A00", "slug": "auto",
+        "name": ("Auto-écoles et garages", "Driving schools and garages"),
+        "headline": ("Élèves, véhicules et paiements suivis sans cahier", "Students, vehicles and payments tracked without notebooks"),
+        "text": ("Planning des leçons et des moniteurs, suivi des examens, entretiens des véhicules et paiements en plusieurs fois.",
+                 "Lesson and instructor planning, exam tracking, vehicle maintenance and instalment payments."),
+        "solutions": [
+            (("Site d'inscription", "Enrolment website"), ("Formules, documents à fournir et demande en ligne.", "Packages, required documents and online request.")),
+            (("Tableau de bord", "Dashboard"), ("Élèves, séances, moniteurs, véhicules et reste à payer.", "Students, sessions, instructors, vehicles and balance due.")),
+            (("Rappels", "Reminders"), ("Leçon, examen, vidange ou assurance : personne n'oublie.", "Lesson, exam, oil change or insurance: nobody forgets.")),
+        ],
+        "services": ["logiciel-de-gestion", "site-vitrine", "automatisation"],
+        "verb": ("Réserver", "Book"), "unit": ("places", "slots"),
+        "items": [("Permis B complet", "Full car licence", 90000, 7), ("Leçon de conduite", "Driving lesson", 5000, 16), ("Code de la route", "Highway code", 15000, 20), ("Permis moto", "Motorbike licence", 45000, 4)],
+    },
+    {
+        "id": "sante", "sample": ("Votre pharmacie", "Your pharmacy"), "short": ("Santé", "Health"), "color": "#0F9D8F", "slug": "sante",
+        "name": ("Pharmacies et cliniques", "Pharmacies and clinics"),
+        "headline": ("Le bon produit, au bon moment, sans rupture surprise", "The right product, on time, without surprise shortages"),
+        "text": ("Stock avec dates de péremption, ventes au comptoir et rendez-vous. Les accès sont limités selon le rôle de chacun.",
+                 "Stock with expiry dates, counter sales and appointments. Access is limited according to each role."),
+        "solutions": [
+            (("Stock et péremption", "Stock and expiry"), ("Lots, alertes avant expiration et commandes aux fournisseurs.", "Batches, expiry alerts and supplier orders.")),
+            (("Rendez-vous", "Appointments"), ("Créneaux par praticien et rappel au patient.", "Slots per practitioner and patient reminders.")),
+            (("Site d'information", "Information website"), ("Horaires, garde, services et accès.", "Opening hours, on-call, services and directions.")),
+        ],
+        "services": ["logiciel-de-gestion", "site-vitrine", "maintenance-hebergement"],
+        "verb": ("Réserver", "Reserve"), "unit": ("en stock", "in stock"),
+        "items": [("Thermomètre", "Thermometer", 3500, 18), ("Tensiomètre", "Blood pressure monitor", 22000, 5), ("Gel hydroalcoolique", "Hand sanitiser", 1500, 40), ("Trousse de secours", "First-aid kit", 9000, 7)],
+    },
+    {
+        "id": "entreprise", "sample": ("Votre entreprise", "Your company"), "short": ("Entreprises", "Companies"), "color": "#1677D2", "slug": "entreprise",
+        "name": ("Entreprises et associations", "Companies and organisations"),
+        "headline": ("La direction voit ses chiffres sans attendre la fin du mois", "Management sees the figures before month end"),
+        "text": ("Clients, personnel, validations et documents dans une plateforme interne, avec des automatisations pour les tâches répétées.",
+                 "Customers, staff, approvals and documents in one internal platform, with automation for repeated tasks."),
+        "solutions": [
+            (("CRM et ERP", "CRM and ERP"), ("Prospects, devis, dépenses, congés et circuits de validation.", "Leads, quotes, expenses, leave and approval flows.")),
+            (("Application d'équipe", "Team app"), ("Sur téléphone, même avec une connexion instable.", "On the phone, even with an unstable connection.")),
+            (("Automatisation et IA", "Automation and AI"), ("Rapports, saisies et relances faits sans intervention.", "Reports, data entry and follow-ups done for you.")),
+        ],
+        "services": ["logiciel-entreprise", "application-web-sur-mesure", "conseil-formation"],
+        "verb": ("Demander", "Request"), "unit": ("disponibles", "available"),
+        "items": [("Salle de réunion", "Meeting room", 15000, 3), ("Véhicule de service", "Company car", 10000, 2), ("Ordinateur portable", "Laptop", 250000, 6), ("Fournitures", "Supplies", 5000, 25)],
+    },
+]

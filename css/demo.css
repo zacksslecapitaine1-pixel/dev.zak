@@ -1,0 +1,77 @@
+.demo { --shop: #0E9AA7; --shop-deep: color-mix(in srgb, var(--shop) 66%, #000); }
+.demo__label { font-weight: 800; margin-bottom: 8px; }
+.demo button { border: 0; cursor: pointer; font-weight: 750; }
+.demo button:disabled { opacity: .35; cursor: default; }
+
+.demo__trades { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+.demo__trades button { flex: none; min-height: 44px; padding: 8px 14px; background: var(--white); scroll-snap-align: start; font-size: .95rem; }
+.demo__trades button[aria-pressed="true"] { background: color-mix(in srgb, var(--trade) 62%, #000); color: var(--white); }
+
+.demo__identity { display: grid; gap: 16px; margin-block: 16px 24px; }
+.demo__swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo .demo__swatch { width: 44px; height: 44px; background: var(--swatch); }
+.demo .demo__swatch[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.demo__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.demo__tabs button { min-height: 48px; background: #D5E0EA; }
+.demo__tabs button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.demo__count { display: inline-block; min-width: 22px; margin-left: 8px; background: var(--mango); color: var(--ink); font-size: .85rem; }
+.demo__count[hidden] { display: none; }
+.demo__notice { font-weight: 750; color: #A32638; padding-block: 8px; }
+.demo__notice:empty { padding-block: 4px; }
+
+.demo__screens { display: grid; gap: 24px; }
+.screen h3 { display: none; margin-bottom: 10px; }
+.demo[data-view="customer"] [data-panel="manager"], .demo[data-view="manager"] [data-panel="customer"] { display: none; }
+
+/* Le site du client */
+.shop { background: var(--white); }
+.shop__bar { padding: 18px 16px; background: var(--shop-deep); color: var(--white); font-size: 1.3rem; font-weight: 850; font-stretch: 112%; line-height: 1.2; }
+.shop__items { padding: 6px 16px; }
+.shop__items li { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; padding-block: 10px; }
+.shop__item { display: grid; line-height: 1.3; }
+.shop__stock { grid-column: 1; font-size: .85rem; color: var(--muted); }
+.shop__stock.is-low, .shop__stock.is-out { color: #A32638; font-weight: 750; }
+.demo .shop__add { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 14px; background: var(--shop-deep); color: var(--white); }
+.shop__cart { padding: 16px; background: color-mix(in srgb, var(--shop) 9%, #fff); }
+.shop__cart h4, .board h4 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+.shop__cart li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding-block: 4px; }
+.demo .shop__remove { grid-column: 1; justify-self: start; min-height: 32px; padding: 0; background: none; text-decoration: underline; font-size: .9rem; }
+.shop__total { display: flex; justify-content: space-between; margin-block: 10px; font-size: 1.15rem; }
+.demo .shop__order { width: 100%; min-height: 50px; background: var(--shop-deep); color: var(--white); }
+.shop__flash { display: grid; gap: 10px; padding: 16px; background: var(--mango); }
+.demo .shop__flash button { min-height: 44px; background: var(--ink); color: var(--white); }
+
+/* Le logiciel du gérant */
+.board { padding: 16px; background: var(--night); color: var(--white); }
+.board__figures { display: grid; grid-template-columns: 3fr 2fr; gap: 6px; margin-bottom: 20px; }
+.board__figures div { padding: 12px; background: var(--night-2); }
+.board__figures span { display: block; font-size: .82rem; color: var(--muted-night); }
+.board__figures strong { display: block; font-size: 1.35rem; font-weight: 850; line-height: 1.3; }
+.board__stock { display: grid; gap: 12px; margin-bottom: 20px; }
+.board__stock li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
+.board__name { font-weight: 700; }
+.board__qty { font-size: .85rem; color: var(--muted-night); text-align: right; }
+.is-low .board__qty, .is-out .board__qty { color: var(--mango); font-weight: 750; }
+.board__gauge { grid-column: 1 / -1; height: 8px; background: var(--night-2); }
+.board__gauge span { display: block; height: 100%; background: var(--teal); transition: width .4s; }
+.is-low .board__gauge span { background: var(--mango); }
+.demo .board__restock { grid-column: 2; justify-self: end; min-height: 36px; padding: 0 12px; background: var(--white); color: var(--ink); font-size: .85rem; }
+.board__log { display: grid; gap: 6px; font-size: .9rem; }
+.board__log li { padding: 8px 10px; background: var(--night-2); }
+.board__empty { color: var(--muted-night); font-size: .95rem; }
+.demo .board__reset { margin-top: 16px; min-height: 44px; padding: 0; background: none; color: var(--white); text-decoration: underline; }
+.board__figures div.is-fresh, .board__log li.is-fresh { animation: fresh 1.6s ease-out; }
+@keyframes fresh { from { background: var(--teal-deep); } }
+
+.demo__custom { margin-top: 20px; font-weight: 750; }
+.demo__note { margin-top: 6px; font-size: .9rem; color: var(--muted); }
+
+@media (min-width: 900px) {
+  .demo__identity { grid-template-columns: minmax(260px, 380px) auto; justify-content: start; gap: 40px; align-items: end; }
+  .demo__trades { flex-wrap: wrap; overflow: visible; }
+  .demo__tabs, .demo .shop__flash button { display: none; }
+  .demo__screens { grid-template-columns: 1fr 1fr; align-items: start; }
+  .screen h3 { display: block; }
+  .demo[data-view] .screen { display: block; }
+}

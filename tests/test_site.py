@@ -1,0 +1,183 @@
+"""Vérifie les pages générées : liens, structure et règles de style du site."""
+
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGES = sorted(p for p in ROOT.rglob("*.html") if "node_modules" not in p.parts and p.name != "googledb522d963f6779ad.html")
+CSS = sorted((ROOT / "css").glob("*.css"))
+SOURCES = [*CSS, *(p for p in sorted((ROOT / "js").rglob("*.js")) if not p.name.endswith(".min.js")), *sorted((ROOT / "src").rglob("*.js")), *sorted((ROOT / "tools").rglob("*.py"))]
+EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐✨]")
+ARROWS = re.compile("[→←↑↓➜➤▶►▸›]|&rarr;|&larr;")
+
+
+class Collector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links, self.ids, self.headings, self.tags = [], set(), [], []
+        self._heading = None
+        self.title = self.lang = self.canonical = self.description = None
+        self._in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags.append(tag)
+        if a.get("id"):
+            self.ids.add(a["id"])
+        for key in ("href", "src", "srcset", "action"):
+            if a.get(key):
+                self.links.append(a[key].split()[0] if key == "srcset" else a[key])
+        if tag == "html":
+            self.lang = a.get("lang")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a.get("href")
+        if tag == "meta" and a.get("name") == "description":
+            self.description = a.get("content")
+        if tag in ("h1", "h2", "h3"):
+            self._heading = ""
+        if tag == "title":
+            self._in_title = True
+
+    def handle_endtag(self, tag):
+        if tag in ("h1", "h2", "h3") and self._heading is not None:
+            self.headings.append(self._heading.strip())
+            self._heading = None
+        if tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data):
+        if self._heading is not None:
+            self._heading += data
+        if self._in_title:
+            self.title = (self.title or "") + data
+
+
+def parse(path):
+    collector = Collector()
+    collector.feed(path.read_text(encoding="utf-8"))
+    return collector
+
+
+def visible_text(path):
+    html = path.read_text(encoding="utf-8")
+    html = re.sub(r"<(script|style)\b.*?</\1>", "", html, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", html)
+
+
+class SiteTests(unittest.TestCase):
+    def test_pages_exist_in_both_languages(self):
+        names = {p.relative_to(ROOT).as_posix() for p in PAGES}
+        for page in ("index.html", "services/index.html", "services/logiciel-de-gestion.html", "services/boutique-en-ligne.html",
+                     "a-propos.html", "contact.html", "solutions/hotel.html", "404.html", "propositions/site-web.html"):
+            self.assertIn(page, names)
+        for page in ("en/index.html", "en/services/index.html", "en/a-propos.html", "en/contact.html", "en/solutions/hotel.html"):
+            self.assertIn(page, names)
+
+    def test_internal_links_resolve(self):
+        for path in PAGES:
+            if path.name == "404.html":
+                continue
+            collector = parse(path)
+            for link in collector.links:
+                if re.match(r"^(https?:|mailto:|tel:|data:|#)", link) or link in ("", "/"):
+                    continue
+                target, _, fragment = link.partition("#")
+                resolved = (path.parent / unquote(urlparse(target).path)).resolve()
+                self.assertTrue(resolved.exists(), f"{path.relative_to(ROOT)} : lien cassé {link}")
+                if fragment and resolved.suffix == ".html":
+                    self.assertIn(fragment, parse(resolved).ids, f"{path.relative_to(ROOT)} : ancre absente {link}")
+            for link in collector.links:
+                if link.startswith("#") and len(link) > 1:
+                    self.assertIn(link[1:], collector.ids, f"{path.relative_to(ROOT)} : ancre {link}")
+
+    def test_each_page_has_title_description_language_and_canonical(self):
+        for path in PAGES:
+            collector = parse(path)
+            where = path.relative_to(ROOT).as_posix()
+            self.assertTrue(collector.title and collector.title.strip(), f"{where} : titre")
+            self.assertTrue(collector.description, f"{where} : description")
+            self.assertEqual(collector.lang, "en" if where.startswith("en/") else "fr", where)
+            self.assertTrue(collector.canonical or where == "404.html", f"{where} : canonical")
+
+    def test_one_h1_per_page(self):
+        for path in PAGES:
+            self.assertEqual(parse(path).tags.count("h1"), 1, path.relative_to(ROOT).as_posix())
+
+    def test_headings_have_no_trailing_period(self):
+        for path in PAGES:
+            for heading in parse(path).headings:
+                self.assertFalse(heading.endswith("."), f"{path.relative_to(ROOT)} : « {heading} »")
+
+    def test_no_projects_section_or_github_links(self):
+        """Aucune liste de projets : ni page, ni titre, ni lien vers GitHub."""
+        self.assertFalse(list(ROOT.glob("**/realisations*.html")))
+        for path in PAGES:
+            collector = parse(path)
+            html = path.read_text(encoding="utf-8").lower()
+            self.assertNotIn("github.com", html, path.name)
+            self.assertNotIn('id="realisations"', html, path.name)
+            self.assertNotIn("portfolio.html", html, path.name)
+            for heading in collector.headings:
+                self.assertNotRegex(heading.lower(), r"réalisations|projets réalisés|nos projets|mes projets|our work|my projects", path.name)
+
+    def test_banned_words_and_signs_in_visible_text(self):
+        for path in PAGES:
+            text = visible_text(path)
+            where = path.relative_to(ROOT).as_posix()
+            self.assertNotRegex(text, r"(?i)\b(simple|simples|simplement|simplicity|simply)\b", where)
+            self.assertNotRegex(text, r"(?i)\b(vrai|vraie|vrais|vraies|vraiment|real|really|genuine)\b", where)
+            self.assertIsNone(EMOJI.search(text), f"{where} : émoji")
+            self.assertIsNone(ARROWS.search(text), f"{where} : flèche")
+            self.assertNotIn("✨", text)
+
+    def test_stylesheets_follow_the_design_rules(self):
+        for path in CSS:
+            css = path.read_text(encoding="utf-8")
+            name = path.name
+            self.assertNotRegex(css, r"gradient\(", f"{name} : dégradé")
+            self.assertNotRegex(css, r"font-style:\s*italic", f"{name} : italique")
+            self.assertNotRegex(css, r"text-transform:\s*uppercase", f"{name} : majuscules forcées")
+            self.assertNotRegex(css, r"border-left", f"{name} : bordure gauche")
+            self.assertNotRegex(css, r"letter-spacing:\s*-", f"{name} : lettres serrées")
+            self.assertNotRegex(css, r"box-shadow|backdrop-filter|blur\(", f"{name} : halo ou flou")
+            self.assertNotRegex(css, r"border-radius:\s*(?!0\b)[1-9]", f"{name} : coins arrondis")
+            self.assertNotRegex(css, r"monospace|Instrument Serif", f"{name} : police interdite")
+
+    def test_sources_have_no_leftovers(self):
+        for path in SOURCES:
+            if path.suffix == ".py" and path.name == "test_site.py":
+                continue
+            text = path.read_text(encoding="utf-8")
+            where = path.relative_to(ROOT).as_posix()
+            self.assertNotRegex(text, r"console\.log|\bTODO\b|\bFIXME\b|debugger;", where)
+
+    def test_demo_reads_json_not_inline_handlers(self):
+        for path in PAGES:
+            html = path.read_text(encoding="utf-8")
+            self.assertNotRegex(html, r"\son(click|load|error)=", path.name)
+            if 'data-demo' in html:
+                self.assertIn('id="demo-data"', html, path.name)
+
+    def test_phone_viewport_and_light_pages(self):
+        for path in PAGES:
+            html = path.read_text(encoding="utf-8")
+            self.assertIn('name="viewport"', html, path.name)
+            self.assertLess(len(html.encode()), 160_000, f"{path.name} trop lourde")
+
+    def test_sitemap_lists_every_page_but_the_404(self):
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for path in PAGES:
+            rel = path.relative_to(ROOT).as_posix()
+            if rel == "404.html":
+                self.assertNotIn("404.html", sitemap)
+                continue
+            # Les pages d'accueil se publient à l'adresse du dossier.
+            address = rel[: -len("index.html")] if rel.endswith("index.html") else rel
+            self.assertIn(f"/{address}</loc>", sitemap, rel)
+
+
+if __name__ == "__main__":
+    unittest.main()

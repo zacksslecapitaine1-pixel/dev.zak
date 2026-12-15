@@ -1,60 +1,54 @@
-# Dev.zak — Site officiel d'Oumate Razakou
+# Dev.zak
 
-Site de **Dev.zak** (Oumate Razakou, alias Zackss), développeur Full Stack et spécialiste de l'automatisation par l'IA à Lomé, Togo : sites web dynamiques et vitrines, boutiques en ligne, logiciels de gestion et d'entreprise, applications mobiles, agents IA, automatisation n8n, design, SEO et maintenance.
+Site de **Dev.zak** (Oumate Razakou, alias Zackss), développeur Full Stack et spécialiste de l'automatisation par l'IA à Lomé, Togo. Il présente tout ce qui peut se construire pour un métier : site web, boutique en ligne, logiciel de gestion, application mobile, agent IA.
 
 **Site principal :** https://dev-zak.netlify.app
-**Miroir GitHub Pages :** https://zacksslecapitaine1-pixel.github.io/dev.zak/
 
-## Contenu
+## Ce que contient le site
 
-- **Accueil** : hero animé, 14 services filtrables, méthode en 6 étapes, atouts, réalisations, configurateur de projet (envoi WhatsApp), FAQ, contact. Bilingue FR / EN.
-- **14 services documentés** : chaque service a sa page (présentation, fonctionnalités, cas d'usage, livrables, technologies, délais, FAQ) dans `services/` ; l'agent IA, le streaming et les packs Web gardent leurs pages dans `propositions/`.
-- **SEO** : données structurées schema.org (ProfessionalService, Service, FAQPage, BreadcrumbList), Open Graph, sitemap, robots.
-- **Performance et accessibilité** : polices en `preconnect`, images WebP, animations coupées si `prefers-reduced-motion`, lien d'évitement, navigation clavier, curseur personnalisé réservé aux souris.
+- **Accueil** : un univers en relief (huit quartiers, un par métier, reliés à un logiciel central) que l'on parcourt en faisant défiler la page, puis une démonstration, la liste des métiers et celle des services.
+- **Démonstration** : le visiteur passe une commande sur « son site » et voit le stock et les ventes bouger dans « son logiciel ». Il peut saisir le nom de son commerce et choisir une couleur. Les articles et les prix sont fictifs.
+- **Logiciel de gestion** et **Vente en ligne** : deux pages complètes (raisons d'avoir un bon site, ce que fait le logiciel, lien avec le site, comparaison avec un cahier).
+- **8 pages métiers** (`solutions/`), **14 fiches de services** (`services/`), **formules de site web** et **agent IA** (`propositions/`), **à propos**, **contact** (formulaire qui prépare un message WhatsApp ou e-mail).
+- **Français et anglais** : l'anglais est sous `en/`. Les longues fiches de services restent en français, sauf le logiciel de gestion et la vente en ligne.
+- **Mobile d'abord** : texte lisible sans zoom, boutons de 44 px au minimum, aucune page ne déborde. Sans WebGL ou avec le mouvement réduit, une image fixe remplace le relief.
 
-## Stack technique
+Le site ne présente aucun projet réalisé, volontairement : chaque visiteur reste libre d'imaginer ce qui peut être construit pour lui.
 
-HTML · CSS · JavaScript (sans framework ni dépendance) · schema.org · Netlify · GitHub Pages
-
-## Architecture
+## Organisation
 
 ```
-dev.zak/
-├── index.html              Accueil (généré)
-├── 404.html                Page d'erreur (générée)
-├── services/               Hub + 12 pages de documentation (générées)
-├── propositions/           Agent IA, streaming, packs Web
-├── css/                    main.css (site), docs.css (pages de documentation)
-├── js/                     main.js (comportements), docs.js (sommaire), i18n.js (traductions, généré)
-├── assets/                 logo, badge, favicon, image de partage
-├── tools/
-│   ├── data.py             Contenu : services, FAQ, étapes, traductions
-│   └── build.py            Générateur des pages, du sitemap et de i18n.js
-├── netlify.toml            En-têtes de sécurité et cache
-├── manifest.webmanifest
-├── sitemap.xml
-└── robots.txt
+content/        Textes du site (français et anglais), un fichier par sujet
+tools/          Génération des pages (build.py, render/) et des images (snapshots.py)
+src/universe/   Scène en relief (three.js), regroupée dans js/universe.min.js
+js/             Menu, formulaire de devis, démonstration (js/demo/)
+css/            base.css (commun), pages.css, home.css, demo.css
+tests/          Tests de la démonstration, du formulaire et des pages générées
+assets/         Logo, polices, affiches de l'univers, images des métiers
+*.html          Pages générées : ne pas les modifier à la main
 ```
 
-## Modifier le contenu
+## Travailler sur le site
 
-Les pages d'accueil et de services sont **générées** à partir de `tools/data.py`. Pour ajouter ou modifier un service, une question de la FAQ ou un texte :
+Il faut Python 3 et Node.js. Pour les images, Google Chrome, Playwright et Pillow.
 
 ```bash
-# 1. éditer tools/data.py
-# 2. régénérer le site
-python3 tools/build.py
-# 3. tester en local
-python3 -m http.server 8000
+npm install
+# modifier un texte dans content/, puis :
+python3 tools/build.py        # régénère toutes les pages et le plan du site
+npm run bundle                # reconstruit js/universe.min.js après un changement dans src/universe/
+python3 tools/snapshots.py    # refait les affiches et l'image de partage après un changement de la scène
+npm test                      # tests de la démonstration, du formulaire et des pages
+python3 -m http.server 8000   # voir le site sur http://localhost:8000
 ```
 
-Ne modifiez pas à la main `index.html`, `services/*.html` ni `js/i18n.js` : ils seraient écrasés à la prochaine génération.
+`js/universe.min.js` et les pages générées sont versionnés : l'hébergeur ne compile rien.
 
 ## Déploiement
 
-Site statique : aucune compilation côté hébergeur. Chaque envoi sur la branche `master` publie sur GitHub Pages ; Netlify sert le domaine principal.
+Site statique. Netlify publie le dossier tel quel à chaque envoi sur la branche `master`. L'ancienne adresse `/propositions/streaming.html` est redirigée vers `/services/ecran-accueil-tv.html` (voir `netlify.toml`).
 
 ## Auteur
 
-**Zackss (Oumate Razakou)** — Full Stack Developer & AI Automation, Lomé, Togo.
-Email : zacksslecapitaine.1@gmail.com · WhatsApp : +228 92 10 19 69
+**Zackss (Oumate Razakou)** : Full Stack Developer et AI Automation, Lomé, Togo.
+E-mail : zacksslecapitaine.1@gmail.com · WhatsApp : +228 92 10 19 69
