@@ -1,8 +1,8 @@
 // Assemble la scène : plateforme, route, quartiers, cœur et objets en mouvement.
 
 import {
-  BoxGeometry, Color, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial,
-  MeshLambertMaterial, RingGeometry, Scene, Vector3,
+  BoxGeometry, BufferGeometry, Color, DirectionalLight, Float32BufferAttribute, Fog, Group, HemisphereLight, Mesh,
+  MeshBasicMaterial, MeshLambertMaterial, Points, PointsMaterial, RingGeometry, Scene, Vector3,
 } from 'three';
 import { BUILDERS, tree } from './districts.js';
 import { createHub } from './hub.js';
@@ -18,6 +18,9 @@ function decor() {
   const kit = createKit();
   kit.add('cylinder', [0, -0.6, 0], [50, 1.2, 50], '#0C2139');
   kit.cylinder(0, -0.08, 0, 23.8, 0.08, GROUND);
+  // Liseré doré tout autour de la plateforme.
+  kit.cylinder(0, -0.02, 0, 24.3, 0.09, '#C9A86A', { glow: true });
+  kit.cylinder(0, -0.02, 0, 23.9, 0.1, GROUND);
   for (let i = 0; i < 48; i += 1) {
     const a = (i / 48) * Math.PI * 2;
     kit.add('box', [Math.sin(a) * ROAD, 0.05, Math.cos(a) * ROAD], [0.7, 0.04, 0.12], '#9FC3D8', {
@@ -58,9 +61,33 @@ function district(place) {
   return group;
 }
 
+// Étoiles dorées très loin au-dessus de la ville (positions fixes pour des images identiques).
+function stars() {
+  const positions = [];
+  let seed = 7;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  for (let i = 0; i < 260; i += 1) {
+    const angle = random() * Math.PI * 2;
+    const height = 0.06 + random() * 0.9;
+    const flat = Math.sqrt(1 - height * height) * (150 + random() * 100);
+    positions.push(Math.sin(angle) * flat, height * (150 + random() * 100), Math.cos(angle) * flat);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  const points = new Points(geometry, new PointsMaterial({ color: '#EBD9AC', size: 1.7, sizeAttenuation: true, transparent: true, opacity: 0.85, fog: false }));
+  points.frustumCulled = false;
+  return points;
+}
+
 export function createWorld(domains) {
   const scene = new Scene();
   scene.background = new Color(NIGHT);
+  scene.fog = new Fog(NIGHT, 90, 200);
+  const sky = stars();
+  scene.add(sky);
   scene.add(new HemisphereLight('#CFE0FF', '#22344E', 1.5));
   const sun = new DirectionalLight('#FFF0D8', 1.9);
   sun.position.set(18, 32, 12);
@@ -100,6 +127,7 @@ export function createWorld(domains) {
   }
 
   function update(time, camera) {
+    sky.rotation.y = time * 0.006;
     hub.update(time, camera);
     movers.update(time);
   }

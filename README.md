@@ -6,11 +6,12 @@ Site de **Dev.zak** (Oumate Razakou, alias Zackss), développeur Full Stack et s
 
 ## Ce que contient le site
 
-- **Accueil** : un univers en relief (huit quartiers, un par métier, reliés à un logiciel central) que l'on parcourt en faisant défiler la page, puis une démonstration, la liste des métiers et celle des services.
+- **Accueil** : une entrée en plein écran (le portrait de Zackss, son nom en grand et une courte présentation de « notre monde »), puis un univers en relief (huit quartiers, un par métier, reliés à un logiciel central) que l'on parcourt en faisant défiler la page, un bandeau doré des services, une démonstration, la liste des métiers et celle des services.
 - **Démonstration** : le visiteur passe une commande sur « son site » et voit le stock et les ventes bouger dans « son logiciel ». Il peut saisir le nom de son commerce et choisir une couleur. Les articles et les prix sont fictifs.
 - **Logiciel de gestion** et **Vente en ligne** : deux pages complètes (raisons d'avoir un bon site, ce que fait le logiciel, lien avec le site, comparaison avec un cahier).
 - **8 pages métiers** (`solutions/`), **14 fiches de services** (`services/`), **formules de site web** et **agent IA** (`propositions/`), **à propos**, **contact** (formulaire qui prépare un message WhatsApp ou e-mail).
 - **Français et anglais** : l'anglais est sous `en/`. Les longues fiches de services restent en français, sauf le logiciel de gestion et la vente en ligne.
+- **Style** : bleu nuit, blanc cendré et or champagne ; titres en Archivo, mots mis en valeur en Cormorant italique (écrits `*mot*` dans `content/`) ; coins arrondis, verre dépoli, dégradés et apparition douce au défilement. Les animations s'arrêtent si le visiteur demande moins de mouvement.
 - **Mobile d'abord** : texte lisible sans zoom, boutons de 44 px au minimum, aucune page ne déborde. Sans WebGL ou avec le mouvement réduit, une image fixe remplace le relief.
 
 Le site ne présente aucun projet réalisé, volontairement : chaque visiteur reste libre d'imaginer ce qui peut être construit pour lui.
@@ -21,10 +22,10 @@ Le site ne présente aucun projet réalisé, volontairement : chaque visiteur re
 content/        Textes du site (français et anglais), un fichier par sujet
 tools/          Génération des pages (build.py, render/) et des images (snapshots.py)
 src/universe/   Scène en relief (three.js), regroupée dans js/universe.min.js
-js/             Menu, formulaire de devis, démonstration (js/demo/)
+js/             Menu et apparitions (site.js), entrée de l'accueil (entrance.js), formulaire de devis, démonstration (js/demo/)
 css/            base.css (commun), pages.css, home.css, demo.css
 tests/          Tests de la démonstration, du formulaire et des pages générées
-assets/         Logo, polices, affiches de l'univers, images des métiers
+assets/         Logo, portrait (zak-portrait*.webp), polices, affiches de l'univers, images des métiers
 *.html          Pages générées : ne pas les modifier à la main
 ```
 

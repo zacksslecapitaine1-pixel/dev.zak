@@ -134,17 +134,42 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn("✨", text)
 
     def test_stylesheets_follow_the_design_rules(self):
+        """Règles de style assouplies à la demande du client : dégradés, ombres, flou, coins arrondis et accents en italique serif sont permis."""
         for path in CSS:
             css = path.read_text(encoding="utf-8")
             name = path.name
-            self.assertNotRegex(css, r"gradient\(", f"{name} : dégradé")
-            self.assertNotRegex(css, r"font-style:\s*italic", f"{name} : italique")
-            self.assertNotRegex(css, r"text-transform:\s*uppercase", f"{name} : majuscules forcées")
-            self.assertNotRegex(css, r"border-left", f"{name} : bordure gauche")
-            self.assertNotRegex(css, r"letter-spacing:\s*-", f"{name} : lettres serrées")
-            self.assertNotRegex(css, r"box-shadow|backdrop-filter|blur\(", f"{name} : halo ou flou")
-            self.assertNotRegex(css, r"border-radius:\s*(?!0\b)[1-9]", f"{name} : coins arrondis")
             self.assertNotRegex(css, r"monospace|Instrument Serif", f"{name} : police interdite")
+            self.assertNotRegex(css, r"https?://fonts\.", f"{name} : police chargée depuis un site tiers")
+            self.assertNotRegex(css, r"letter-spacing:\s*-", f"{name} : lettres serrées")
+
+    def test_animations_respect_reduced_motion(self):
+        for name in ("base.css", "home.css"):
+            css = (ROOT / "css" / name).read_text(encoding="utf-8")
+            self.assertIn("prefers-reduced-motion", css, name)
+
+    def test_no_literal_accent_marker_in_visible_text(self):
+        """Les mots mis en valeur s'écrivent *mot* dans les textes ; la page ne doit jamais afficher l'étoile."""
+        for path in PAGES:
+            self.assertNotIn("*", visible_text(path), path.relative_to(ROOT).as_posix())
+
+    def test_home_has_the_entrance_with_portrait(self):
+        for page in ("index.html", "en/index.html"):
+            html = (ROOT / page).read_text(encoding="utf-8")
+            self.assertIn("entrance", html, page)
+            self.assertIn("zak-portrait", html, page)
+            match = re.search(r'<img[^>]*zak-portrait[^>]*>', html)
+            self.assertIsNotNone(match, page)
+            self.assertRegex(match.group(0), r'alt="[^"]{8,}"', f"{page} : texte alternatif du portrait")
+            self.assertIn("js/entrance.js", html, page)
+            self.assertIn('id="visite"', html, page)
+        for asset in ("assets/zak-portrait.webp", "assets/zak-portrait-640.webp", "js/entrance.js", "js/universe.min.js"):
+            self.assertTrue((ROOT / asset).exists(), asset)
+
+    def test_fonts_are_self_hosted(self):
+        fonts = list((ROOT / "assets" / "fonts").glob("*.woff2"))
+        self.assertTrue(any("cormorant" in f.name for f in fonts), "police serif des accents")
+        for path in PAGES:
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"fonts\.(googleapis|gstatic)\.com", path.name)
 
     def test_sources_have_no_leftovers(self):
         for path in SOURCES:

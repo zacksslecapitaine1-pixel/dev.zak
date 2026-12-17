@@ -7,11 +7,20 @@ from . import blocks, catalog, seo
 from .common import button, document, esc, whatsapp_link
 
 
+def about_hero(page):
+    portrait = f"""<div class="portrait-card"><picture>
+      <source media="(max-width: 899px)" srcset="{page.asset('assets/zak-portrait-640.webp')}">
+      <img src="{page.asset('assets/zak-portrait.webp')}" alt="{esc(page.t('portrait_alt'))}" width="1200" height="733" loading="eager">
+    </picture></div>"""
+    text = blocks.heading(page.t("about_title"), page.t("about_text"), 1) + f'<p class="hero__text">{esc(page.t("about_vision"))}</p>'
+    return f'<div class="about-hero"><div>{text}</div>{portrait}</div>'
+
+
 def about(page):
     questions = [(page.pick((fr_q, en_q)), page.pick((fr_a, en_a))) for fr_q, en_q, fr_a, en_a in company.FAQ]
     reasons = [(page.pick((fr, en)), page.pick((fr_text, en_text))) for _, fr, en, fr_text, en_text in company.WHY]
     body = (
-        blocks.section(blocks.heading(page.t("about_title"), page.t("about_text"), 1) + f'<p class="hero__text">{esc(page.t("about_vision"))}</p>', "night")
+        blocks.section(about_hero(page), "night")
         + blocks.section(blocks.heading(page.t("why_title")) + blocks.definition_grid(reasons))
         + blocks.section(blocks.method(page), "mist")
         + blocks.section(blocks.heading(page.t("faq")) + blocks.questions(questions))
@@ -44,7 +53,7 @@ def contact(page):
   <label class="field">{esc(page.t('message'))}<textarea name="message" rows="4"></textarea></label>
   <p class="quote__status" role="status"></p>
   <div class="actions">
-    <button class="btn btn--mango" type="submit" value="whatsapp">{esc(page.t('send_whatsapp'))}</button>
+    <button class="btn btn--gold" type="submit" value="whatsapp">{esc(page.t('send_whatsapp'))}</button>
     <button class="btn btn--dark" type="submit" value="email">{esc(page.t('send_email'))}</button>
   </div>
 </form>"""

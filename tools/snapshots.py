@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 from content.domains import DOMAINS  # noqa: E402
 
 ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
-HIDE = ".universe__stops, .universe__labels, .universe__hint { visibility: hidden !important; }"
+HIDE = ".universe__stops, .universe__labels, .universe__hint, .entrance { visibility: hidden !important; }"
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -47,7 +47,9 @@ def poster(browser, base, target, **view):
     page = browser.new_page(**view)
     page.goto(base, wait_until="load")
     page.wait_for_selector(".universe.is-live")
-    page.wait_for_timeout(4000)
+    page.wait_for_timeout(2500)
+    page.evaluate("document.querySelector('[data-stop=overview]').scrollIntoView()")
+    page.wait_for_timeout(5000)
     page.add_style_tag(content=HIDE)
     page.wait_for_timeout(600)
     save(page.locator(".universe__canvas").screenshot(), target)
@@ -71,14 +73,16 @@ def share_image(browser, base):
     page.goto(f"{base}contact.html", wait_until="load")
     page.evaluate("""() => {
       document.body.innerHTML = `<div style="position:relative;width:1200px;height:630px;background:#07182B;color:#fff;overflow:hidden">
-        <img src="assets/universe-poster.webp" style="position:absolute;left:10px;top:0;height:630px;width:auto;max-width:none">
-        <div style="position:absolute;left:64px;top:64px;width:520px;font-stretch:118%">
-          <p style="font-size:40px;font-weight:850;color:#FFB020">Dev.zak</p>
-          <h1 style="margin-top:28px;font-size:62px;line-height:1.08">Du site web au logiciel, tout se construit ici</h1>
-          <p style="margin-top:28px;font-size:28px;color:#B8C7D6">Lomé, Togo</p>
+        <div style="position:absolute;inset:0;background:radial-gradient(620px 520px at 78% 42%,rgba(235,217,172,.5),rgba(100,140,190,.14) 55%,transparent 75%)"></div>
+        <p style="position:absolute;right:10px;top:34px;font-size:250px;font-weight:900;font-stretch:125%;line-height:.82;letter-spacing:0;background:linear-gradient(180deg,#F6E9C6,#C9A86A 55%,rgba(169,134,72,.3));-webkit-background-clip:text;background-clip:text;color:transparent">Dev.zak</p>
+        <img src="assets/zak-portrait.webp" style="position:absolute;right:-70px;bottom:0;height:560px;width:auto;max-width:none;-webkit-mask-image:linear-gradient(#000 82%,transparent)">
+        <div style="position:absolute;left:64px;bottom:70px;width:560px;font-stretch:118%">
+          <p style="font-size:30px;font-weight:800;color:#EBD9AC">Dev.zak</p>
+          <h1 style="margin-top:18px;font-size:58px;line-height:1.06">Du site web au logiciel, tout se construit ici</h1>
+          <p style="margin-top:22px;font-size:26px;color:#B9C4D0">Lomé, Togo</p>
         </div></div>`;
     }""")
-    page.wait_for_timeout(800)
+    page.wait_for_timeout(900)
     save(page.screenshot(), "assets/og-image.png")
     page.close()
 

@@ -25,7 +25,8 @@ function monogram() {
 export function createHub(angles, linkEnd) {
   const group = new Group();
   const kit = createKit();
-  kit.cylinder(0, 0, 0, 3.6, 0.6, '#0B6E78');
+  kit.cylinder(0, 0, 0, 3.9, 0.3, '#C9A86A', { glow: true });
+  kit.cylinder(0, 0.3, 0, 3.6, 0.3, '#0B6E78');
   kit.cylinder(0, 0.6, 0, 2.5, 0.5, '#E6EEF5');
   kit.cylinder(0, 1.1, 0, 0.45, 1.6, '#9FB4C8');
   for (let i = 0; i < 4; i += 1) {
@@ -34,7 +35,7 @@ export function createHub(angles, linkEnd) {
     const z = Math.cos(a) * 2;
     kit.box(x, 1.1, z, 0.8, 1.4, 0.8, '#1F3552');
     kit.box(x * 1.21, 1.4, z * 1.21, 0.18, 0.18, 0.18, '#4ADE80', { glow: true });
-    kit.box(x * 1.21, 1.9, z * 1.21, 0.18, 0.18, 0.18, '#FFB020', { glow: true });
+    kit.box(x * 1.21, 1.9, z * 1.21, 0.18, 0.18, 0.18, '#E8C77A', { glow: true });
   }
   group.add(...kit.build({ shadows: false }));
 
@@ -44,7 +45,7 @@ export function createHub(angles, linkEnd) {
   letters.scale.set(3.2, 3.2, 1);
   group.add(sphere, letters);
 
-  const rings = ['#FFFFFF', '#FFB020', '#7FE3EC'].map((color, i) => {
+  const rings = ['#F6E9C6', '#C9A86A', '#7FE3EC'].map((color, i) => {
     const ring = new Group();
     ring.position.copy(CORE);
     ring.rotation.set(1.1 + i * 0.5, i * 1.05, 0);
@@ -69,7 +70,7 @@ export function createHub(angles, linkEnd) {
 
   // Les commandes circulent des quartiers vers le logiciel.
   const perLink = 3;
-  const packets = new InstancedMesh(new BoxGeometry(0.42, 0.42, 0.42), new MeshBasicMaterial({ color: '#FFB020' }), angles.length * perLink);
+  const packets = new InstancedMesh(new BoxGeometry(0.42, 0.42, 0.42), new MeshBasicMaterial({ color: '#EBD9AC' }), angles.length * perLink);
   packets.frustumCulled = false;
   group.add(packets);
   const matrix = new Matrix4();

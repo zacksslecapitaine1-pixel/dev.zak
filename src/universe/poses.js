@@ -2,6 +2,11 @@
 
 import { MathUtils, Vector3 } from 'three';
 
+// Vue d'entrée : la ville vue de loin et de bas, sous le grand nom.
+export function entrance(portrait) {
+  return { target: new Vector3(0, 3.2, 0), azimuth: -Math.PI / 5, elevation: 0.2, radius: portrait ? 30 : 27 };
+}
+
 export function overview(portrait) {
   return { target: new Vector3(0, 1, 0), azimuth: Math.PI / 8, elevation: portrait ? 0.74 : 0.6, radius: portrait ? 22.5 : 23.5 };
 }

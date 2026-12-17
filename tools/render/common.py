@@ -3,6 +3,7 @@
 import html
 import json
 import posixpath
+import re
 from urllib.parse import quote
 
 from content import site
@@ -13,6 +14,16 @@ LANGS = ("fr", "en")
 
 def esc(value):
     return html.escape(str(value), quote=True)
+
+
+def rich(value):
+    """Texte de titre : les mots entre étoiles passent en écriture dorée (*mot*)."""
+    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", esc(value))
+
+
+def plain(value):
+    """Même texte sans les étoiles, pour les endroits qui n'affichent pas de mise en valeur."""
+    return str(value).replace("*", "")
 
 
 def pick(pair, lang):
@@ -66,11 +77,11 @@ def whatsapp_link(text=""):
     return f"https://wa.me/{site.WHATSAPP}{suffix}"
 
 
-def button(label, href, tone="mango", attrs=""):
+def button(label, href, tone="gold", attrs=""):
     return f'<a class="btn btn--{tone}" href="{esc(href)}" {attrs}>{esc(label)}</a>'
 
 
-def external(label, href, tone="mango"):
+def external(label, href, tone="gold"):
     return button(label, href, tone, 'target="_blank" rel="noopener"')
 
 
@@ -86,12 +97,15 @@ def head(page, title, description, schemas, styles, preload_poster):
     if preload_poster:
         for suffix, media in (("-phone", "(max-width: 899px)"), ("", "(min-width: 900px)")):
             links.append(f'<link rel="preload" as="image" href="{page.asset(f"assets/universe-poster{suffix}.webp")}" media="{media}">')
+        for suffix, media in (("-640", "(max-width: 899px)"), ("", "(min-width: 900px)")):
+            links.append(f'<link rel="preload" as="image" href="{page.asset(f"assets/zak-portrait{suffix}.webp")}" media="{media}">')
     if page.output == "index.html":
         links.append(f'<meta name="google-site-verification" content="{site.GOOGLE_VERIFICATION}">')
     sheets = "".join(f'<link rel="stylesheet" href="{page.asset(s)}">' for s in ("css/base.css", "css/pages.css", *styles))
     scripts = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     return f"""<head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
@@ -121,6 +135,7 @@ def header(page, current):
         items.append(f'<li><a href="{page.link(target)}"{mark}>{esc(page.pick(label))}</a></li>')
     return f"""<a class="skip" href="#contenu">{esc(page.t('skip'))}</a>
 <header class="topbar">
+  <div class="progress" aria-hidden="true"></div>
   <a class="brand" href="{page.link('index.html')}">
     <img src="{page.asset('assets/mark.webp')}" width="38" height="38" alt="">
     <span>Dev.zak</span>

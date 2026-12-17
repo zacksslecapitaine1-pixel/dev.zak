@@ -3,7 +3,7 @@
 from content import company, site
 from content.domains import DOMAINS
 
-from .common import button, esc, external, json_script, whatsapp_link
+from .common import button, esc, external, json_script, rich, whatsapp_link
 
 
 def section(body, tone="day", ident=""):
@@ -13,7 +13,7 @@ def section(body, tone="day", ident=""):
 
 def heading(title, text="", level=2):
     lead = f'<p class="lead">{esc(text)}</p>' if text else ""
-    return f'<div class="heading"><h{level}>{esc(title)}</h{level}>{lead}</div>'
+    return f'<div class="heading"><h{level}>{rich(title)}</h{level}>{lead}</div>'
 
 
 def definition_grid(pairs, extra=""):
@@ -35,6 +35,7 @@ def domain_rows(page, exclude=None):
     rows = "".join(
         f"""<li style="--domain:{d['color']}">
   <a href="{page.link('solutions/' + d['slug'] + '.html')}">
+    <img src="{page.asset('assets/domains/' + d['slug'] + '.webp')}" alt="" width="900" height="720" loading="lazy">
     <span class="domains__name">{esc(page.pick(d['name']))}</span>
     <span class="domains__line">{esc(page.pick(d['headline']))}</span>
   </a>

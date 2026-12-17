@@ -1,13 +1,14 @@
 // Relie le défilement de la page au trajet de la caméra.
 
 import { MathUtils, Raycaster, Vector2, Vector3 } from 'three';
-import { blend, districtPose, linked, overview, place } from './poses.js';
+import { blend, districtPose, entrance, linked, overview, place } from './poses.js';
 
 const ease = (t) => t * t * (3 - 2 * t);
 
 export function createJourney({ root, stage, camera, world }) {
   const stops = [...root.querySelectorAll('[data-stop]')];
   const panels = stops.map((stop) => stop.querySelector('.stop__panel'));
+  const overviewAt = Math.max(0, stops.findIndex((stop) => stop.dataset.stop === 'overview'));
   const layer = root.querySelector('.universe__labels');
   const size = { width: 1, height: 1, portrait: true };
   const current = { target: new Vector3(), azimuth: 0, elevation: 0, radius: 30 };
@@ -45,6 +46,7 @@ export function createJourney({ root, stage, camera, world }) {
   function resize(width, height) {
     Object.assign(size, { width, height, portrait: width < 900 });
     poses = stops.map((stop) => {
+      if (stop.dataset.stop === 'entrance') return entrance(size.portrait);
       const found = world.places.find((item) => item.id === stop.dataset.stop);
       if (found) return districtPose(found);
       return stop.dataset.stop === 'linked' ? linked() : overview(size.portrait);
@@ -65,6 +67,8 @@ export function createJourney({ root, stage, camera, world }) {
   // Part de l'écran cachée par le texte d'un arrêt, et décalage pour s'en écarter.
   function frame(index) {
     const { width, height, portrait } = size;
+    // À l'entrée, le texte flotte sur la ville : on la cadre en plein écran.
+    if (stops[index].dataset.stop === 'entrance') return { x: 0, y: 0, partWidth: 1, partHeight: 1 };
     const panel = panels[index];
     if (portrait) {
       const covered = Math.min(panel.offsetHeight + 16, height * 0.62);
@@ -82,8 +86,8 @@ export function createJourney({ root, stage, camera, world }) {
     const to = Math.min(from + 1, stops.length - 1);
     const t = progress - from;
     blend(poses[from], poses[to], t, goal);
-    const wide = Math.max(0, 1 - progress);
-    goal.azimuth += drag + Math.sin(time * 0.12) * 0.2 * wide;
+    const wide = Math.max(0, 1.6 - progress) / 1.6;
+    goal.azimuth += drag + Math.sin(time * 0.12) * 0.2 * wide + Math.sin(time * 0.07) * 0.28 * Math.max(0, 1 - progress);
 
     const k = started ? 1 - Math.exp(-delta * 7) : 1;
     current.target.lerp(goal.target, k);
@@ -108,7 +112,7 @@ export function createJourney({ root, stage, camera, world }) {
   }
 
   function paintLabels() {
-    const visible = progress < 0.35 || progress > stops.length - 1.35;
+    const visible = Math.abs(progress - overviewAt) < 0.35 || progress > stops.length - 1.35;
     layer.classList.toggle('is-on', visible);
     if (!visible) return;
     const placed = [];

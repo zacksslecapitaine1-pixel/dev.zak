@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Restaurants et bars : site et logiciel à Lomé | Dev.zak</title>
 <meta name="description" content="Menu sur téléphone, réservation de table et commandes à emporter. La cuisine, la caisse et les courses du lendemain suivent le même fil.">
@@ -24,6 +25,7 @@
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="topbar">
+  <div class="progress" aria-hidden="true"></div>
   <a class="brand" href="../index.html">
     <img src="../assets/mark.webp" width="38" height="38" alt="">
     <span>Dev.zak</span>
@@ -33,7 +35,7 @@
     <ul><li><a href="../index.html#domaines" aria-current="page">Domaines</a></li><li><a href="../services/logiciel-de-gestion.html">Logiciel de gestion</a></li><li><a href="../services/boutique-en-ligne.html">Vente en ligne</a></li><li><a href="../services/index.html">Services</a></li><li><a href="../a-propos.html">À propos</a></li></ul>
     <div class="menu__end">
       <a class="menu__lang" href="../en/solutions/restaurant.html" hreflang="en" lang="en">English</a>
-      <a class="btn btn--mango" href="../contact.html" >Demander un devis</a>
+      <a class="btn btn--gold" href="../contact.html" >Demander un devis</a>
     </div>
   </nav>
 </header>
@@ -43,50 +45,57 @@
     <h1>Restaurants et bars</h1>
     <p class="lead">La commande part en cuisine avant que le client se lève</p>
     <p class="hero__text">Menu sur téléphone, réservation de table et commandes à emporter. La cuisine, la caisse et les courses du lendemain suivent le même fil.</p>
-    <div class="actions"><a class="btn btn--mango" href="#demo" >Essayer la démo</a><a class="btn btn--light" href="https://wa.me/22892101969?text=Bonjour%20Dev.zak%2C%20voici%20ma%20demande%20%3A%20Restaurants%20et%20bars" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+    <div class="actions"><a class="btn btn--gold" href="#demo" >Essayer la démo</a><a class="btn btn--light" href="https://wa.me/22892101969?text=Bonjour%20Dev.zak%2C%20voici%20ma%20demande%20%3A%20Restaurants%20et%20bars" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
   </div>
   <img src="../assets/domains/restaurant.webp" width="900" height="720" alt="Restaurants et bars">
-</div></section><section class="band band--day"><div class="wrap"><div class="heading"><h2>Ce que Dev.zak construit pour vous</h2></div><ul class="stack"><li><h3>Menu et réservation en ligne</h3><p>Carte avec photos, plats du jour, table réservée en quelques touches.</p></li><li><h3>Salle, cuisine et caisse</h3><p>Commandes par table, tickets en cuisine, recettes de la journée.</p></li><li><h3>Agent de réservation</h3><p>Les messages reçus le soir obtiennent une réponse et une table.</p></li></ul><h2 class="spaced">Les services utiles</h2><ul class="inline-links"><li><a href="../services/site-vitrine.html">Site vitrine &amp; pages web</a></li><li><a href="../services/logiciel-de-gestion.html">Logiciel de gestion</a></li><li><a href="../propositions/agent-ia.html">Agent IA sur mesure</a></li></ul></div></section><section class="band band--mist" id="demo"><div class="wrap"><div class="heading"><h2>Passez commande et regardez le logiciel réagir</h2><p class="lead">D&#x27;un côté, ce que voit votre client. De l&#x27;autre, ce que vous voyez. Les deux partagent les mêmes informations.</p></div>
+</div></section><section class="band band--day"><div class="wrap"><div class="heading"><h2>Ce que Dev.zak construit pour vous</h2></div><ul class="stack"><li><h3>Menu et réservation en ligne</h3><p>Carte avec photos, plats du jour, table réservée en quelques touches.</p></li><li><h3>Salle, cuisine et caisse</h3><p>Commandes par table, tickets en cuisine, recettes de la journée.</p></li><li><h3>Agent de réservation</h3><p>Les messages reçus le soir obtiennent une réponse et une table.</p></li></ul><h2 class="spaced">Les services utiles</h2><ul class="inline-links"><li><a href="../services/site-vitrine.html">Site vitrine &amp; pages web</a></li><li><a href="../services/logiciel-de-gestion.html">Logiciel de gestion</a></li><li><a href="../propositions/agent-ia.html">Agent IA sur mesure</a></li></ul></div></section><section class="band band--mist" id="demo"><div class="wrap"><div class="heading"><h2>Passez commande et regardez <em>le logiciel réagir</em></h2><p class="lead">D&#x27;un côté, ce que voit votre client. De l&#x27;autre, ce que vous voyez. Les deux partagent les mêmes informations.</p></div>
 <div class="demo" data-demo><noscript><p>Démonstration avec des articles et des prix fictifs</p></noscript></div>
 <p class="demo__note">Démonstration avec des articles et des prix fictifs</p>
 <script type="application/json" id="demo-data">{"locale": "fr", "start": "restaurant", "texts": {"tab_customer": "Côté client", "tab_manager": "Côté gestion", "your_site": "Votre site", "your_software": "Votre logiciel", "add": "Ajouter", "remove": "Retirer", "cart": "Panier", "cart_empty": "Ajoutez un article pour commencer", "total": "Total", "sales_today": "Encaissé aujourd'hui", "orders": "Commandes reçues", "availability": "Disponibilités", "activity": "Dernières activités", "no_activity": "Passez une commande côté client, elle apparaîtra ici", "restock": "En rajouter", "reset": "Recommencer la démo", "sold_out": "Épuisé", "low": "Presque épuisé", "new_order": "Commande reçue dans votre logiciel", "see_manager": "Voir dans le logiciel", "order_line": "Commande", "restock_line": "Ajout", "no_more": "Il n'y en a plus de disponible", "pick_domain": "Choisissez le métier à essayer", "your_name": "Le nom de votre commerce", "name_placeholder": "Tapez-le ici", "your_color": "Votre couleur", "color_choice": "Couleur", "custom_note": "Ceci est un exemple : la vôtre sera dessinée selon vos envies"}, "presets": [{"id": "commerce", "name": "Boutiques", "title": "Votre boutique", "color": "#F2643D", "verb": "Commander", "unit": "en stock", "items": [{"name": "Sac en cuir", "price": 18000, "qty": 9}, {"name": "Baskets blanches", "price": 25000, "qty": 6}, {"name": "Montre classique", "price": 32000, "qty": 4}, {"name": "Parfum 50 ml", "price": 12500, "qty": 12}]}, {"id": "restaurant", "name": "Restaurants", "title": "Votre restaurant", "color": "#D9304C", "verb": "Commander", "unit": "portions", "items": [{"name": "Poulet braisé", "price": 4500, "qty": 14}, {"name": "Riz au gras", "price": 2500, "qty": 20}, {"name": "Poisson du jour", "price": 5500, "qty": 6}, {"name": "Jus de bissap", "price": 700, "qty": 30}]}, {"id": "hotel", "name": "Hôtels", "title": "Votre hôtel", "color": "#5B5BE6", "verb": "Réserver", "unit": "chambres libres", "items": [{"name": "Chambre confort", "price": 20000, "qty": 8}, {"name": "Chambre climatisée", "price": 28000, "qty": 5}, {"name": "Suite famille", "price": 45000, "qty": 2}, {"name": "Petit-déjeuner", "price": 3000, "qty": 25}]}, {"id": "beaute", "name": "Beauté", "title": "Votre salon", "color": "#D6468F", "verb": "Prendre rendez-vous", "unit": "créneaux", "items": [{"name": "Tresses", "price": 8000, "qty": 6}, {"name": "Soin du visage", "price": 12000, "qty": 4}, {"name": "Manucure", "price": 5000, "qty": 9}, {"name": "Massage 1 h", "price": 15000, "qty": 3}]}, {"id": "ecole", "name": "Écoles", "title": "Votre école", "color": "#21925A", "verb": "S'inscrire", "unit": "places", "items": [{"name": "Anglais débutant", "price": 25000, "qty": 12}, {"name": "Informatique", "price": 30000, "qty": 8}, {"name": "Cours du soir", "price": 15000, "qty": 15}, {"name": "Stage de vacances", "price": 20000, "qty": 5}]}, {"id": "auto", "name": "Auto", "title": "Votre auto-école", "color": "#E89A00", "verb": "Réserver", "unit": "places", "items": [{"name": "Permis B complet", "price": 90000, "qty": 7}, {"name": "Leçon de conduite", "price": 5000, "qty": 16}, {"name": "Code de la route", "price": 15000, "qty": 20}, {"name": "Permis moto", "price": 45000, "qty": 4}]}, {"id": "sante", "name": "Santé", "title": "Votre pharmacie", "color": "#0F9D8F", "verb": "Réserver", "unit": "en stock", "items": [{"name": "Thermomètre", "price": 3500, "qty": 18}, {"name": "Tensiomètre", "price": 22000, "qty": 5}, {"name": "Gel hydroalcoolique", "price": 1500, "qty": 40}, {"name": "Trousse de secours", "price": 9000, "qty": 7}]}, {"id": "entreprise", "name": "Entreprises", "title": "Votre entreprise", "color": "#1677D2", "verb": "Demander", "unit": "disponibles", "items": [{"name": "Salle de réunion", "price": 15000, "qty": 3}, {"name": "Véhicule de service", "price": 10000, "qty": 2}, {"name": "Ordinateur portable", "price": 250000, "qty": 6}, {"name": "Fournitures", "price": 5000, "qty": 25}]}]}</script></div></section><section class="band band--day"><div class="wrap"><div class="heading"><h2>Autres domaines</h2></div><ul class="domains"><li style="--domain:#F2643D">
   <a href="commerce.html">
+    <img src="../assets/domains/commerce.webp" alt="" width="900" height="720" loading="lazy">
     <span class="domains__name">Commerces et boutiques</span>
     <span class="domains__line">Votre boutique vend même quand le rideau est baissé</span>
   </a>
 </li><li style="--domain:#5B5BE6">
   <a href="hotel.html">
+    <img src="../assets/domains/hotel.webp" alt="" width="900" height="720" loading="lazy">
     <span class="domains__name">Hôtels et résidences</span>
     <span class="domains__line">Chaque chambre libre se réserve depuis le monde entier</span>
   </a>
 </li><li style="--domain:#D6468F">
   <a href="beaute.html">
+    <img src="../assets/domains/beaute.webp" alt="" width="900" height="720" loading="lazy">
     <span class="domains__name">Salons et instituts de beauté</span>
     <span class="domains__line">L&#x27;agenda se remplit pendant que vos mains travaillent</span>
   </a>
 </li><li style="--domain:#21925A">
   <a href="ecole.html">
+    <img src="../assets/domains/ecole.webp" alt="" width="900" height="720" loading="lazy">
     <span class="domains__name">Écoles et centres de formation</span>
     <span class="domains__line">Inscriptions, scolarité et parents au même endroit</span>
   </a>
 </li><li style="--domain:#E89A00">
   <a href="auto.html">
+    <img src="../assets/domains/auto.webp" alt="" width="900" height="720" loading="lazy">
     <span class="domains__name">Auto-écoles et garages</span>
     <span class="domains__line">Élèves, véhicules et paiements suivis sans cahier</span>
   </a>
 </li><li style="--domain:#0F9D8F">
   <a href="sante.html">
+    <img src="../assets/domains/sante.webp" alt="" width="900" height="720" loading="lazy">
     <span class="domains__name">Pharmacies et cliniques</span>
     <span class="domains__line">Le bon produit, au bon moment, sans rupture surprise</span>
   </a>
 </li><li style="--domain:#1677D2">
   <a href="entreprise.html">
+    <img src="../assets/domains/entreprise.webp" alt="" width="900" height="720" loading="lazy">
     <span class="domains__name">Entreprises et associations</span>
     <span class="domains__line">La direction voit ses chiffres sans attendre la fin du mois</span>
   </a>
-</li></ul></div></section><section class="band band--night"><div class="wrap"><div class="heading"><h2>Parlons de votre activité</h2><p class="lead">Le premier échange est gratuit et le devis détaillé arrive sous 48 h.</p></div>
+</li></ul></div></section><section class="band band--night"><div class="wrap"><div class="heading"><h2>Parlons de <em>votre activité</em></h2><p class="lead">Le premier échange est gratuit et le devis détaillé arrive sous 48 h.</p></div>
 <div class="actions">
-  <a class="btn btn--mango" href="https://wa.me/22892101969?text=Bonjour%20Dev.zak%2C%20voici%20ma%20demande%20%3A%20Restaurants%20et%20bars" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+  <a class="btn btn--gold" href="https://wa.me/22892101969?text=Bonjour%20Dev.zak%2C%20voici%20ma%20demande%20%3A%20Restaurants%20et%20bars" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
   <a class="btn btn--light" href="../contact.html" >Demander un devis</a>
 </div></div></section>
 </main>

@@ -5,7 +5,7 @@ from content.domains import DOMAINS
 from content.services_extra import PACKS
 
 from . import blocks, catalog, seo
-from .common import button, document, esc, external, whatsapp_link
+from .common import button, document, esc, external, rich, whatsapp_link
 
 # Position de la solution « logiciel » dans la fiche de chaque domaine.
 SOFTWARE_SOLUTION = {"sante": 0, "entreprise": 0}
@@ -27,7 +27,7 @@ def hub(page):
 
 def hero(page, title, lead, text, service_name):
     message = f"{page.t('wa_intro')} : {service_name}"
-    body = f"""<div class="heading"><h1>{esc(title)}</h1><p class="lead">{esc(lead)}</p></div>
+    body = f"""<div class="heading"><h1>{rich(title)}</h1><p class="lead">{esc(lead)}</p></div>
 <p class="hero__text">{esc(text)}</p>
 <div class="actions">{external(page.t('start_project'), whatsapp_link(message))}{button(page.t('quote'), page.link('contact.html'), 'light')}</div>"""
     return blocks.section(body, "night")
@@ -80,7 +80,7 @@ def selling_sections(page):
     packs = f'<p class="after"><a class="text-link" href="{page.link("propositions/site-web.html", translated=False)}">{esc(page.t("packs_title"))}</a></p>'
     return (
         blocks.section(blocks.heading(page.t("why_site_title")) + blocks.definition_grid(reasons))
-        + blocks.section(blocks.heading(page.t("sell_what")) + blocks.definition_grid(points) + packs, "mango")
+        + blocks.section(blocks.heading(page.t("sell_what")) + blocks.definition_grid(points) + packs, "gold")
         + blocks.demo(page, "commerce")
     )
 
@@ -118,7 +118,7 @@ def detail(page, service):
         body = hero(page, name, service["tagline"].rstrip("."), service["intro"], name) + sheet(page, service)
     if slug == "site-vitrine":
         offers = button(page.t("packs_title"), page.link("propositions/site-web.html", translated=False), "dark")
-        body += blocks.section(blocks.heading(page.t("packs_title"), page.t("packs_text")) + offers, "mango")
+        body += blocks.section(blocks.heading(page.t("packs_title"), page.t("packs_text")) + offers, "gold")
     body += related(page, service) + blocks.call_to_action(page, f"{page.t('wa_intro')} : {name}")
     return document(
         page,
