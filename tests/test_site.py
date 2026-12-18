@@ -142,6 +142,14 @@ class SiteTests(unittest.TestCase):
             self.assertNotRegex(css, r"https?://fonts\.", f"{name} : police chargée depuis un site tiers")
             self.assertNotRegex(css, r"letter-spacing:\s*-", f"{name} : lettres serrées")
 
+    def test_topbar_does_not_trap_the_phone_menu(self):
+        """Un flou (backdrop-filter), un filtre ou une transformation sur la barre enfermerait le menu fixe dans sa hauteur."""
+        css = (ROOT / "css" / "base.css").read_text(encoding="utf-8")
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            names = [n.strip() for n in selector.split(",")]
+            if any(n in (".topbar", ".topbar.is-glass") for n in names):
+                self.assertNotRegex(body, r"backdrop-filter|filter:|transform:|perspective|will-change", f"{selector.strip()} : piège le menu")
+
     def test_animations_respect_reduced_motion(self):
         for name in ("base.css", "home.css"):
             css = (ROOT / "css" / name).read_text(encoding="utf-8")
