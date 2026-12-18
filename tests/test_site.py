@@ -173,6 +173,35 @@ class SiteTests(unittest.TestCase):
         for asset in ("assets/zak-portrait.webp", "assets/zak-portrait-640.webp", "js/entrance.js", "js/universe.min.js"):
             self.assertTrue((ROOT / asset).exists(), asset)
 
+    def test_loading_screen_only_on_the_home_pages(self):
+        for path in PAGES:
+            rel = path.relative_to(ROOT).as_posix()
+            html = path.read_text(encoding="utf-8")
+            if rel in ("index.html", "en/index.html"):
+                self.assertIn('class="boot" aria-hidden="true"', html, rel)
+                self.assertIn("boot__fill", html, rel)
+                self.assertIn("js/boot.js", html, rel)
+                self.assertIn('sessionStorage.getItem("dz-boot")', html, rel)
+                self.assertIn("rel=\"modulepreload\"", html, rel)
+                # Sans JavaScript, l'écran ne doit jamais bloquer la page : il n'est affiché que si la classe « booting » est posée.
+                self.assertRegex(html, r"\.boot\s*\{\s*display:\s*none;?\s*\}", rel)
+                self.assertRegex(html, r"html\.booting \.boot\s*\{\s*display:\s*grid", rel)
+                self.assertIn("animation: boot-safety", html.replace("animation:boot-safety", "animation: boot-safety"), rel)
+                self.assertEqual(html.count("<link rel=\"stylesheet\""), 0, f"{rel} : le style de l'accueil est dans la page")
+            else:
+                self.assertNotIn('class="boot"', html, rel)
+                self.assertNotIn("booting", html, rel)
+        self.assertTrue((ROOT / "js" / "boot.js").exists())
+
+    def test_loading_screen_never_traps_the_page(self):
+        js = (ROOT / "js" / "boot.js").read_text(encoding="utf-8")
+        self.assertRegex(js, r"GIVE_UP\s*=\s*\d+", "délai maximum")
+        self.assertRegex(js, r"MIN_SHOWN\s*=\s*\d+", "durée minimale")
+        css = (ROOT / "css" / "boot.css").read_text(encoding="utf-8")
+        self.assertIn("prefers-reduced-motion", css)
+        # La classe de la page ne doit pas être celle de l'écran : « .boot » ne doit jamais désigner la balise html.
+        self.assertNotRegex(js, r"classList\.(add|contains|remove)\('boot'")
+
     def test_fonts_are_self_hosted(self):
         fonts = list((ROOT / "assets" / "fonts").glob("*.woff2"))
         self.assertTrue(any("cormorant" in f.name for f in fonts), "police serif des accents")

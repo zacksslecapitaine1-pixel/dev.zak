@@ -140,6 +140,7 @@ def build(page):
         body=body,
         schemas=[seo.business()],
         styles=("css/home.css", "css/demo.css"),
-        scripts=("js/entrance.js", "js/universe.min.js", "js/demo/main.js"),
+        scripts=("js/boot.js", "js/entrance.js", "js/universe.min.js", "js/demo/main.js"),
         preload_poster=True,
+        boot=True,
     )

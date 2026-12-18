@@ -4,12 +4,14 @@ import html
 import json
 import posixpath
 import re
+from pathlib import Path
 from urllib.parse import quote
 
 from content import site
 from content.domains import DOMAINS
 
 LANGS = ("fr", "en")
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 def esc(value):
@@ -90,7 +92,40 @@ def json_script(element_id, data):
     return f'<script type="application/json" id="{element_id}">{payload}</script>'
 
 
-def head(page, title, description, schemas, styles, preload_poster):
+def inline_styles(page, sheets):
+    """Feuilles de style de la page d'accueil, écrites dans la page : le premier affichage n'attend aucun autre fichier."""
+    prefix = page.asset("assets") + "/"
+    css = ""
+    for sheet in sheets:
+        css += (ROOT / sheet).read_text(encoding="utf-8").replace("../assets/", prefix) + "\n"
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s*\n\s*", " ", css)
+    return f"<style>{css.strip()}</style>"
+
+
+def boot_screen(page):
+    """Écran de chargement de l'accueil : logo, phrase d'accueil, barre dorée et rideau en deux moitiés."""
+    return f"""<div class="boot" aria-hidden="true">
+  <div class="boot__half boot__half--top"></div>
+  <div class="boot__half boot__half--bottom"></div>
+  <div class="boot__glow"></div>
+  <div class="boot__seam"></div>
+  <div class="boot__center">
+    <div class="boot__mark"><img src="{page.asset('assets/mark.webp')}" width="124" height="124" alt=""></div>
+    <p class="boot__name">Dev.zak</p>
+    <p class="boot__line">{esc(page.t('boot_line'))}</p>
+  </div>
+  <div class="boot__bar"><span class="boot__fill"></span></div>
+</div>"""
+
+
+BOOT_FLAG = (
+    '<script>(function(){var r=document.documentElement;r.classList.add("js");'
+    'try{if(/[?&]intro\\b/.test(location.search)||!sessionStorage.getItem("dz-boot"))r.classList.add("booting")}catch(e){}})()</script>'
+)
+
+
+def head(page, title, description, schemas, styles, preload_poster, boot=False):
     links = [f'<link rel="canonical" href="{page.url()}">']
     if page.translated:
         links += [f'<link rel="alternate" hreflang="{code}" href="{page.url(code)}">' for code in LANGS]
@@ -101,11 +136,16 @@ def head(page, title, description, schemas, styles, preload_poster):
             links.append(f'<link rel="preload" as="image" href="{page.asset(f"assets/zak-portrait{suffix}.webp")}" media="{media}">')
     if page.output == "index.html":
         links.append(f'<meta name="google-site-verification" content="{site.GOOGLE_VERIFICATION}">')
-    sheets = "".join(f'<link rel="stylesheet" href="{page.asset(s)}">' for s in ("css/base.css", "css/pages.css", *styles))
+    if boot:
+        links.append(f'<link rel="preload" as="image" href="{page.asset("assets/mark.webp")}">')
+        links.append(f'<link rel="modulepreload" href="{page.asset("js/universe.min.js")}">')
+        sheets = inline_styles(page, ("css/boot.css", "css/base.css", "css/pages.css", *styles))
+    else:
+        sheets = "".join(f'<link rel="stylesheet" href="{page.asset(s)}">' for s in ("css/base.css", "css/pages.css", *styles))
     scripts = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     return f"""<head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
+{BOOT_FLAG if boot else '<script>document.documentElement.classList.add("js")</script>'}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
@@ -175,12 +215,13 @@ def footer(page):
 </footer>"""
 
 
-def document(page, *, title, description, body, current="", schemas=(), styles=(), scripts=(), preload_poster=False):
+def document(page, *, title, description, body, current="", schemas=(), styles=(), scripts=(), preload_poster=False, boot=False):
     modules = "".join(f'<script type="module" src="{page.asset(s)}"></script>' for s in ("js/site.js", *scripts))
     return f"""<!doctype html>
 <html lang="{page.lang}">
-{head(page, title, description, schemas, styles, preload_poster)}
+{head(page, title, description, schemas, styles, preload_poster, boot)}
 <body>
+{boot_screen(page) if boot else ""}
 {header(page, current)}
 <main id="contenu">
 {body}

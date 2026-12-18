@@ -46,6 +46,7 @@ TEXT = {
     "world_text": ("Ici, chaque métier a son quartier. Sites web, boutiques en ligne, logiciels de gestion, applications et intelligence artificielle : tout ce qui se construit en numérique, dessiné sur mesure à Lomé. Entrez, visitez et imaginez le vôtre.",
                    "Here every trade has its own district. Websites, online stores, management software, apps and artificial intelligence: everything that gets built digitally, tailor-made in Lomé. Step in, look around and picture yours."),
     "enter_cta": ("Entrer dans l'univers", "Step into the world"),
+    "boot_line": ("Bienvenue dans notre monde", "Welcome to our world"),
     "portrait_alt": ("Portrait d'Oumate Razakou, fondateur de Dev.zak", "Portrait of Oumate Razakou, founder of Dev.zak"),
     "overview_title": ("Huit quartiers, *un seul cœur*", "Eight districts, *one core*"),
     "overview_text": ("Chaque bâtiment est un domaine. Au centre, le logiciel qui les relie tous. Faites défiler pour visiter, ou touchez un bâtiment.",

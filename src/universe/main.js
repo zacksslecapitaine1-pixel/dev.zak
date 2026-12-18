@@ -39,12 +39,17 @@ function listen(canvas, journey) {
   canvas.addEventListener('pointercancel', () => { start = null; });
 }
 
+// Signale à l'écran de chargement que l'affichage en relief est prêt, ou qu'il n'aura pas lieu.
+function announce(name) {
+  document.dispatchEvent(new Event(`universe:${name}`));
+}
+
 async function start(root) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return announce('skip');
   const stage = root.querySelector('.universe__stage');
   const canvas = root.querySelector('.universe__canvas');
   const renderer = createRenderer(canvas);
-  if (!renderer) return;
+  if (!renderer) return announce('skip');
   await document.fonts.load('800 132px Archivo').catch(() => []);
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -82,7 +87,10 @@ async function start(root) {
     journey.update(delta, elapsed);
     world.update(elapsed, camera);
     renderer.render(world.scene, camera);
-    root.classList.add('is-live');
+    if (!root.classList.contains('is-live')) {
+      root.classList.add('is-live');
+      announce('ready');
+    }
   }
 
   let onScreen = true;
@@ -97,4 +105,4 @@ async function start(root) {
 }
 
 const universe = document.querySelector('[data-universe]');
-if (universe) start(universe);
+if (universe) start(universe).catch(() => announce('skip'));

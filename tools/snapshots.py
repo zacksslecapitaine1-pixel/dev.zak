@@ -45,6 +45,8 @@ def save(png, target, size=None, quality=80):
 
 def poster(browser, base, target, **view):
     page = browser.new_page(**view)
+    # L'écran de chargement ne doit pas apparaître sur les images : on le marque comme déjà vu.
+    page.add_init_script("try { sessionStorage.setItem('dz-boot', '1'); } catch (e) {}")
     page.goto(base, wait_until="load")
     page.wait_for_selector(".universe.is-live")
     page.wait_for_timeout(2500)

@@ -11,6 +11,7 @@ Site de **Dev.zak** (Oumate Razakou, alias Zackss), développeur Full Stack et s
 - **Logiciel de gestion** et **Vente en ligne** : deux pages complètes (raisons d'avoir un bon site, ce que fait le logiciel, lien avec le site, comparaison avec un cahier).
 - **8 pages métiers** (`solutions/`), **14 fiches de services** (`services/`), **formules de site web** et **agent IA** (`propositions/`), **à propos**, **contact** (formulaire qui prépare un message WhatsApp ou e-mail).
 - **Français et anglais** : l'anglais est sous `en/`. Les longues fiches de services restent en français, sauf le logiciel de gestion et la vente en ligne.
+- **Écran de chargement** (accueil seulement) : logo, phrase d'accueil et barre dorée qui suit le vrai chargement, puis un rideau qui s'ouvre. Une seule fois par visite ; ajouter `?intro` à l'adresse pour le revoir. Le style de l'accueil est écrit dans la page elle-même (`tools/render/common.py`) pour que l'écran s'affiche tout de suite ; code dans `js/boot.js` et `css/boot.css`.
 - **Style** : bleu nuit, blanc cendré et or champagne ; titres en Archivo, mots mis en valeur en Cormorant italique (écrits `*mot*` dans `content/`) ; coins arrondis, verre dépoli, dégradés et apparition douce au défilement. Les animations s'arrêtent si le visiteur demande moins de mouvement.
 - **Mobile d'abord** : texte lisible sans zoom, boutons de 44 px au minimum, aucune page ne déborde. Sans WebGL ou avec le mouvement réduit, une image fixe remplace le relief.
 
