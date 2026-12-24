@@ -66,7 +66,7 @@ TEXT = {
     "demo_preview_title": ("Un aperçu : à peine 1 % de ce que nous pouvons construire", "A preview: barely 1% of what we can build"),
     "demo_preview_text": ("Cette démo est volontairement courte, pour vous aider à imaginer. Votre logiciel, lui, sera conçu en grand : plusieurs postes reliés en réseau, un accès pour chaque employé, des rapports détaillés, les paiements, les messages automatiques, les sauvegardes et toutes les options que vous souhaitez.",
                           "This demo is deliberately short, to help you picture it. Your software will be built on a grand scale: several connected computers and phones, an account for each employee, detailed reports, payments, automatic messages, backups and every option you wish for."),
-    "search_title": ("Développeur full stack à *Lomé*, au Togo et à distance", "Full stack developer in *Lomé*, Togo and remote"),
+    "search_title": ("Développeur, data analyst et *spécialiste IA* à Lomé", "Developer, data analyst and *AI specialist* in Lomé"),
     "search_text": ("Sites web, logiciels, applications, data et intelligence artificielle : les réponses aux questions que l’on se pose avant de commencer.",
                     "Websites, software, apps, data and artificial intelligence: answers to the questions people ask before starting."),
     "demo_note": ("Démonstration avec des articles et des prix fictifs", "Demo with made-up items and prices"),
@@ -118,9 +118,9 @@ TEXT = {
     "included": ("Oui", "Yes"),
     "not_included": ("Non", "No"),
 
-    "about_title": ("Oumate Razakou, *développeur à Lomé*", "Oumate Razakou, *developer in Lomé*"),
-    "about_text": ("Je suis développeur Full Stack et spécialiste de l'automatisation par l'IA. Je conçois des solutions sur mesure pour tout métier qui veut s'organiser, vendre et grandir.",
-                   "I am a Full Stack developer and AI automation specialist. I build custom solutions for any trade that wants to get organised, sell and grow."),
+    "about_title": ("Oumate Razakou, *développeur et data analyst à Lomé*", "Oumate Razakou, *developer and data analyst in Lomé*"),
+    "about_text": ("Je suis développeur full stack et de logiciels, data analyst, spécialisé en intelligence artificielle. Je conçois des solutions numériques sur mesure pour tout métier qui veut s'organiser, vendre et grandir.",
+                   "I am a full stack and software developer and data analyst, specialised in artificial intelligence. I build custom digital solutions for any trade that wants to get organised, sell and grow."),
     "about_vision": ("Chaque structure, quelle que soit sa taille, mérite des outils numériques de qualité professionnelle.", "Every business, whatever its size, deserves professional-grade digital tools."),
     "why_title": ("Travailler avec Dev.zak", "Working with Dev.zak"),
 
@@ -239,8 +239,8 @@ ENTRANCE_CHIPS = [
 # Questions affichées sur l'accueil : les mots que les gens tapent dans Google, avec des réponses utiles.
 SEARCH_FAQ = [
     ("Où trouver un développeur à Lomé ?", "Where can I find a developer in Lomé?",
-     "Dev.zak, c’est Oumate Razakou, développeur full stack à Lomé, au Togo. Il crée des sites web, des logiciels de gestion, des applications et des outils d’intelligence artificielle. Écrivez-lui sur WhatsApp au +228 92 10 19 69.",
-     "Dev.zak is Oumate Razakou, a full stack developer in Lomé, Togo. He builds websites, management software, apps and artificial intelligence tools. Message him on WhatsApp at +228 92 10 19 69."),
+     "Dev.zak, c’est Oumate Razakou, à Lomé, au Togo : développeur full stack et de logiciels, data analyst, spécialisé en intelligence artificielle. Il crée des sites web, des logiciels de gestion, des applications et des outils numériques. Écrivez-lui sur WhatsApp au +228 92 10 19 69.",
+     "Dev.zak is Oumate Razakou, in Lomé, Togo: full stack and software developer, data analyst, specialised in artificial intelligence. He builds websites, management software, apps and digital tools. Message him on WhatsApp at +228 92 10 19 69."),
     ("Qui peut créer un logiciel pour mon entreprise ?", "Who can build software for my business?",
      "Dev.zak conçoit des logiciels sur mesure : stock, ventes, caisse, clients, réservations, employés, factures et rapports, sur ordinateur et sur téléphone, avec plusieurs postes reliés si nécessaire.",
      "Dev.zak designs custom software: stock, sales, till, customers, bookings, staff, invoices and reports, on computer and phone, with several connected workstations when needed."),
