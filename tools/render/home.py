@@ -138,16 +138,16 @@ def answers(page):
 
 def build(page):
     title = {
-        "fr": "Développeur full stack, data analyst et IA à Lomé | Dev.zak",
-        "en": "Full stack developer, data analyst and AI in Lomé | Dev.zak",
+        "fr": "Développeur full stack, data analyst et spécialiste IA à Lomé",
+        "en": "Full stack developer, data analyst and AI specialist in Lomé",
     }[page.lang]
     body = universe(page) + ribbon(page) + blocks.demo(page) + domains(page) + two_entries(page) + services(page) + custom(page) + answers(page) + blocks.call_to_action(page)
     return document(
         page,
         title=title,
         description={
-            "fr": "Oumate Razakou (Dev.zak) à Lomé : développeur full stack, data analyst, spécialiste IA. Logiciels, sites web, applications et solutions numériques.",
-            "en": "Oumate Razakou (Dev.zak) in Lomé: full stack developer, data analyst, AI specialist. Software, websites, apps and digital solutions.",
+            "fr": "Oumate Razakou (Dev.zak) crée logiciels, sites web et outils numériques pour tous les métiers, jusqu’aux systèmes partagés par toute une équipe en réseau.",
+            "en": "Oumate Razakou (Dev.zak) builds software, websites and digital tools for every trade, up to networked systems shared by a whole team.",
         }[page.lang],
         body=body,
         schemas=[seo.business(), seo.website(), seo.faq(search_questions(page))],

@@ -26,7 +26,7 @@ def about(page):
         + blocks.section(blocks.heading(page.t("faq")) + blocks.questions(questions))
         + blocks.call_to_action(page)
     )
-    title = {"fr": "Oumate Razakou : développeur, data analyst et IA à Lomé | Dev.zak", "en": "Oumate Razakou: developer, data analyst and AI in Lomé | Dev.zak"}[page.lang]
+    title = {"fr": "Oumate Razakou, développeur full stack et data analyst à Lomé", "en": "Oumate Razakou, full stack developer and data analyst in Lomé"}[page.lang]
     return document(page, title=title, description=page.t("about_text"), body=body, current="about", schemas=[seo.faq(questions), seo.business()])
 
 

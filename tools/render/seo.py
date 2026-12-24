@@ -18,7 +18,8 @@ def business():
         "founder": {
             "@type": "Person", "name": "Oumate Razakou", "alternateName": "Zackss", "jobTitle": ["Développeur full stack", "Développeur de logiciels", "Data analyst", "Spécialiste en intelligence artificielle"],
             "knowsAbout": ["Développement web", "Développement full stack", "Logiciels de gestion", "Applications mobiles",
-                           "Automatisation", "Intelligence artificielle", "Analyse de données", "Big Data"],
+                           "Automatisation", "Intelligence artificielle", "Analyse de données", "Big Data",
+                           "Logiciels en réseau pour plusieurs utilisateurs", "Bases de données", "Solutions numériques sur mesure"],
         },
         "areaServed": ["Lomé", "Togo"],
         "knowsLanguage": ["fr", "en"],
