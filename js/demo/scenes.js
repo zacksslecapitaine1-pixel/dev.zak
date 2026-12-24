@@ -1,7 +1,7 @@
 // Une scène par métier : son propre écran côté client, son propre logiciel côté gérant.
 // Les actions (acts) ne touchent pas à la page : elles changent l'état et renvoient ce que le logiciel fait tout seul.
 
-import { addToCart, cartLines, cartTotal, checkout, createState, restock, status, StockError } from './logic.js';
+import { addToCart, cartLines, cartTotal, checkout, createState, removeFromCart, restock, status, StockError } from './logic.js';
 import { button, el } from './view.js';
 
 const box = (cls, ...kids) => el('div', { class: cls }, ...kids);
@@ -33,6 +33,7 @@ const commerce = {
       if (sum(Object.values(s.shop.cart)) >= 2) s.done.add(0);
       return [];
     },
+    remove(s, t, id) { s.shop = removeFromCart(s.shop, id); return []; },
     pay(s, t, money) {
       const lines = cartLines(s.shop);
       if (!lines.length) return [];
@@ -61,7 +62,8 @@ const commerce = {
       box('sc-tiles', ...s.shop.items.map((item) => box('sc-tile',
         el('span', { class: `sc-art art-${item.id % 4}`, 'aria-hidden': 'true' }, item.name.slice(0, 1)),
         el('strong', {}, item.name), el('span', {}, money(item.price)),
-        tap(`add-${item.id}`, t('Ajouter', 'Add'), () => run('add', item.id), { disabled: (s.shop.cart[item.id] ?? 0) >= item.qty, 'aria-label': `${t('Ajouter', 'Add')} : ${item.name}` })))),
+        tap(`add-${item.id}`, t('Ajouter', 'Add'), () => run('add', item.id), { disabled: (s.shop.cart[item.id] ?? 0) >= item.qty, 'aria-label': `${t('Ajouter', 'Add')} : ${item.name}` }),
+        s.shop.cart[item.id] ? tap(`rm-${item.id}`, `${t('Retirer', 'Remove')} (${s.shop.cart[item.id]})`, () => run('remove', item.id), { class: 'sc-undo', 'aria-label': `${t('Retirer', 'Remove')} : ${item.name}` }) : null))),
       box('sc-bar', el('span', {}, `${count} ${t('au panier', 'in cart')}`), el('strong', {}, money(cartTotal(s.shop))),
         cta('pay', t('Payer par mobile money', 'Pay by mobile money'), () => run('pay'), { disabled: !count })),
     ];

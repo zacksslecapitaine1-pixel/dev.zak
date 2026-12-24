@@ -67,6 +67,7 @@
 .sc-art { display: grid; place-items: center; width: 100%; height: 56px; border-radius: 12px; background: linear-gradient(135deg, var(--shop), var(--shop-deep)); color: var(--white); font-size: 1.7rem; font-weight: 850; }
 .art-1 { border-radius: 40px 12px; } .art-2 { border-radius: 12px 40px; } .art-3 { border-radius: 999px; }
 .demo .sc-tile button { min-height: 40px; width: 100%; border-radius: 999px; background: var(--soft); color: var(--ink); }
+.demo .sc-tile .sc-undo { min-height: 32px; background: none; text-decoration: underline; font-size: .85rem; }
 .sc-shelves { display: grid; gap: 10px; }
 .sc-shelf { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
 .sc-shelf__name { font-weight: 700; }
