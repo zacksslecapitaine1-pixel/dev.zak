@@ -85,7 +85,7 @@ function stars() {
 export function createWorld(domains) {
   const scene = new Scene();
   scene.background = new Color(NIGHT);
-  scene.fog = new Fog(NIGHT, 90, 200);
+  scene.fog = new Fog(NIGHT, 150, 320);
   const sky = stars();
   scene.add(sky);
   scene.add(new HemisphereLight('#CFE0FF', '#22344E', 1.5));

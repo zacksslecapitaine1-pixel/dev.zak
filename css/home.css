@@ -188,3 +188,7 @@
   .ribbon__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .ribbon__group[aria-hidden] { display: none; }
 }
+
+/* Petits téléphones : les deux boutons d'entrée restent sur une ligne. */
+@media (max-width: 400px) { .stop--entrance .btn { padding-inline: 12px; font-size: .9rem; white-space: nowrap; } .stop--entrance .actions { gap: 8px; } }
+@media (max-width: 400px) { .universe__label { font-size: .74rem; padding: 4px 8px; } }

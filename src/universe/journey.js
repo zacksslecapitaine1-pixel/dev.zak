@@ -72,7 +72,9 @@ export function createJourney({ root, stage, camera, world }) {
     const panel = panels[index];
     if (portrait) {
       const covered = Math.min(panel.offsetHeight + 16, height * 0.62);
-      return { x: 0, y: covered / 2, partWidth: 0.98, partHeight: Math.max(0.36, (height - covered) / height) };
+      // Sur les vues d'ensemble, on garde de la place en haut pour l'aide et les noms des quartiers.
+      const room = stops[index].dataset.stop === 'overview' || stops[index].dataset.stop === 'linked' ? 44 : 0;
+      return { x: 0, y: (covered - room) / 2, partWidth: 0.98, partHeight: Math.max(0.36, (height - covered) / height) };
     }
     const covered = panel.offsetLeft + panel.offsetWidth;
     return { x: -covered / 2, y: 0, partWidth: Math.max(0.45, (width - covered) / width) * 0.96, partHeight: 0.9 };
@@ -127,6 +129,7 @@ export function createJourney({ root, stage, camera, world }) {
       for (const other of placed) {
         if (Math.abs(other.x - item.x) < other.half + half + 4 && Math.abs(other.y - item.y) < tall) item.y = other.y - tall;
       }
+      item.y = Math.max(item.y, tall + 34); // jamais sur l'aide ni sous la barre du haut
       placed.push({ x: item.x, y: item.y, half });
       item.element.style.transform = `translate(${Math.round(item.x - half)}px, ${Math.round(item.y - tall)}px)`;
     }
