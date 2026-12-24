@@ -60,9 +60,9 @@ TEXT = {
     "domains_title": ("Choisissez *votre domaine*", "Pick *your industry*"),
     "other_domain": ("Votre métier n'est pas là ? Il se construit aussi", "Your trade is not listed? We can build it too"),
 
-    "demo_title": ("Passez commande et regardez *le logiciel réagir*", "Place an order and watch *the software react*"),
-    "demo_text": ("D'un côté, ce que voit votre client. De l'autre, ce que vous voyez. Les deux partagent les mêmes informations.",
-                  "One side is what your customer sees. The other is what you see. Both share the same information."),
+    "demo_title": ("Huit métiers, *huit logiciels différents*", "Eight trades, *eight different systems*"),
+    "demo_text": ("Choisissez le vôtre. Jouez le client, puis regardez ce que le logiciel fait tout seul pour vous.",
+                  "Pick yours. Play the customer, then watch what the software does for you on its own."),
     "demo_note": ("Démonstration avec des articles et des prix fictifs", "Demo with made-up items and prices"),
 
     "why_site_title": ("Pourquoi un bon site *change la donne*", "Why a good website *changes things*"),
@@ -170,7 +170,7 @@ DEMO_TEXT = {
     "restock_line": ("Ajout", "Added"),
     "no_more": ("Il n'y en a plus de disponible", "No more available"),
     "pick_domain": ("Choisissez le métier à essayer", "Pick a trade to try"),
-    "your_name": ("Le nom de votre commerce", "Your business name"),
+    "your_name": ("Le nom de votre activité", "Your business name"),
     "name_placeholder": ("Tapez-le ici", "Type it here"),
     "your_color": ("Votre couleur", "Your colour"),
     "color_choice": ("Couleur", "Colour"),

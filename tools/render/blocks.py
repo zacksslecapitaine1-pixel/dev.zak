@@ -57,6 +57,9 @@ def demo(page, domain_id="commerce", level=2):
             "verb": page.pick(d["verb"]),
             "unit": page.pick(d["unit"]),
             "items": [{"name": page.pick((fr, en)), "price": price, "qty": qty} for fr, en, price, qty in d["items"]],
+            "link": whatsapp_link(page.pick((
+                f"Bonjour Dev.zak, j’ai essayé la démo {d['short'][0]} et je veux un logiciel comme ça pour mon activité.",
+                f"Hello Dev.zak, I tried the {d['short'][1]} demo and I want software like this for my business."))),
         }
         for d in DOMAINS
     ]
