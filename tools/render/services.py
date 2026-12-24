@@ -20,8 +20,8 @@ def hub(page):
     )
     hero = blocks.section(blocks.heading(page.t("services_title"), level=1), "night")
     body = hero + blocks.section(groups) + blocks.call_to_action(page)
-    description = {"fr": "Les 14 services de Dev.zak : web, logiciels, mobile, IA, design et accompagnement.",
-                   "en": "Dev.zak's 14 services: web, software, mobile, AI, design and support."}[page.lang]
+    description = {"fr": "Les 15 services de Dev.zak : web, logiciels, mobile, IA, design et accompagnement.",
+                   "en": "Dev.zak's 15 services: web, software, mobile, AI, design and support."}[page.lang]
     return document(page, title=f"{page.pick(('Services', 'Services'))} | Dev.zak", description=description, body=body, current="services")
 
 

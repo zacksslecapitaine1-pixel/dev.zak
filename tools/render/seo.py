@@ -8,15 +8,25 @@ def business():
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "name": "Dev.zak",
-        "description": "Sites web, logiciels de gestion, applications et agents IA à Lomé, Togo.",
+        "alternateName": ["Dev zak", "Zackss"],
+        "description": "Développeur full stack à Lomé, Togo : création de sites web, logiciels de gestion, applications, analyse de données et agents IA.",
         "url": f"{site.SITE_URL}/",
         "telephone": site.PHONE,
         "email": site.EMAIL,
         "image": f"{site.SITE_URL}/assets/og-image.png",
         "address": {"@type": "PostalAddress", "addressLocality": "Lomé", "addressCountry": "TG"},
-        "founder": {"@type": "Person", "name": "Oumate Razakou"},
+        "founder": {
+            "@type": "Person", "name": "Oumate Razakou", "alternateName": "Zackss", "jobTitle": "Développeur full stack",
+            "knowsAbout": ["Développement web", "Développement full stack", "Logiciels de gestion", "Applications mobiles",
+                           "Automatisation", "Intelligence artificielle", "Analyse de données", "Big Data"],
+        },
         "areaServed": ["Lomé", "Togo"],
+        "knowsLanguage": ["fr", "en"],
     }
+
+
+def website():
+    return {"@context": "https://schema.org", "@type": "WebSite", "name": "Dev.zak", "url": f"{site.SITE_URL}/"}
 
 
 def service(page, record):

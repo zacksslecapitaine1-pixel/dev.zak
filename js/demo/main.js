@@ -88,7 +88,7 @@ function createDemo(root, data) {
               ? el('ul', {}, ...state.feed.map((line, i) => el('li', { class: i < fresh ? 'is-fresh' : '' }, line)))
               : el('p', { class: 'sc-empty' }, t('Agissez côté client et regardez.', 'Act on the client side and watch.')))))),
       el('div', { class: 'demo__after' },
-        finished ? el('p', {}, el('strong', {}, t('Vous avez tout fait en quelques touches, sans rien recopier.', 'All done in a few taps, with nothing copied twice.'))) : null,
+        finished ? el('p', {}, el('strong', {}, t('Tout cela en quelques touches, et ce n’était qu’un aperçu.', 'All that in a few taps, and this was only the preview.'))) : null,
         el('a', { class: finished ? 'btn btn--gold' : 'demo__want', href: ui.preset.link, target: '_blank', rel: 'noopener' }, t('Je veux ce logiciel pour mon activité', 'I want this for my business')),
         button(texts.reset, reset, { class: 'demo__reset', 'data-key': 'reset' })),
     );

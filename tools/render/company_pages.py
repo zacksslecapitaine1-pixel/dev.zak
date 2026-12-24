@@ -26,8 +26,8 @@ def about(page):
         + blocks.section(blocks.heading(page.t("faq")) + blocks.questions(questions))
         + blocks.call_to_action(page)
     )
-    title = {"fr": "À propos : Oumate Razakou, développeur à Lomé | Dev.zak", "en": "About: Oumate Razakou, developer in Lomé | Dev.zak"}[page.lang]
-    return document(page, title=title, description=page.t("about_text"), body=body, current="about", schemas=[seo.faq(questions)])
+    title = {"fr": "Oumate Razakou, développeur full stack à Lomé | Dev.zak", "en": "Oumate Razakou, full stack developer in Lomé | Dev.zak"}[page.lang]
+    return document(page, title=title, description=page.t("about_text"), body=body, current="about", schemas=[seo.faq(questions), seo.business()])
 
 
 def choice(name, value, label, kind="checkbox", checked=False):

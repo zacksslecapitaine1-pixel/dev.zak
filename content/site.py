@@ -4,7 +4,7 @@ SITE_URL = "https://dev-zak.netlify.app"
 WHATSAPP = "22892101969"
 PHONE = "+228 92 10 19 69"
 EMAIL = "zacksslecapitaine.1@gmail.com"
-UPDATED = "2026-12-17"
+UPDATED = "2026-12-24"
 GOOGLE_VERIFICATION = "googledb522d963f6779ad"
 
 CATEGORIES = [
@@ -17,7 +17,7 @@ CATEGORIES = [
 SERVICE_ORDER = [
     "site-web-dynamique", "site-vitrine", "boutique-en-ligne", "application-web-sur-mesure",
     "logiciel-de-gestion", "logiciel-entreprise", "application-mobile", "ecran-accueil-tv",
-    "agent-ia", "automatisation", "design-ui-ux", "seo-marketing", "maintenance-hebergement", "conseil-formation",
+    "agent-ia", "automatisation", "data-analyse-ia", "design-ui-ux", "seo-marketing", "maintenance-hebergement", "conseil-formation",
 ]
 
 NAV = [
@@ -63,12 +63,18 @@ TEXT = {
     "demo_title": ("Huit métiers, *huit logiciels différents*", "Eight trades, *eight different systems*"),
     "demo_text": ("Choisissez le vôtre. Jouez le client, puis regardez ce que le logiciel fait tout seul pour vous.",
                   "Pick yours. Play the customer, then watch what the software does for you on its own."),
+    "demo_preview_title": ("Un aperçu : à peine 1 % de ce que nous pouvons construire", "A preview: barely 1% of what we can build"),
+    "demo_preview_text": ("Cette démo est volontairement courte, pour vous aider à imaginer. Votre logiciel, lui, sera conçu en grand : plusieurs postes reliés en réseau, un accès pour chaque employé, des rapports détaillés, les paiements, les messages automatiques, les sauvegardes et toutes les options que vous souhaitez.",
+                          "This demo is deliberately short, to help you picture it. Your software will be built on a grand scale: several connected computers and phones, an account for each employee, detailed reports, payments, automatic messages, backups and every option you wish for."),
+    "search_title": ("Développeur full stack à *Lomé*, au Togo et à distance", "Full stack developer in *Lomé*, Togo and remote"),
+    "search_text": ("Sites web, logiciels, applications, data et intelligence artificielle : les réponses aux questions que l’on se pose avant de commencer.",
+                    "Websites, software, apps, data and artificial intelligence: answers to the questions people ask before starting."),
     "demo_note": ("Démonstration avec des articles et des prix fictifs", "Demo with made-up items and prices"),
 
     "why_site_title": ("Pourquoi un bon site *change la donne*", "Why a good website *changes things*"),
     "why_site_more": ("Tout sur la vente en ligne", "All about selling online"),
     "software_more": ("Découvrir le logiciel de gestion", "Explore the management software"),
-    "services_title": ("14 services, *un seul interlocuteur*", "14 services, *one point of contact*"),
+    "services_title": ("15 services, *un seul interlocuteur*", "15 services, *one point of contact*"),
     "services_all": ("Voir tous les services", "See all services"),
     "custom_title": ("Vous l'imaginez, *je le construis*", "You picture it, *I build it*"),
     "custom_text": ("Couleurs, style, fonctions, langue : rien n'est préfabriqué. Chaque solution est dessinée à partir de ce que vous voulez obtenir.",
@@ -174,7 +180,7 @@ DEMO_TEXT = {
     "name_placeholder": ("Tapez-le ici", "Type it here"),
     "your_color": ("Votre couleur", "Your colour"),
     "color_choice": ("Couleur", "Colour"),
-    "custom_note": ("Ceci est un exemple : la vôtre sera dessinée selon vos envies", "This is an example: yours will be designed the way you want it"),
+    "custom_note": ("Ce n’est qu’un avant-goût : votre logiciel ira beaucoup plus loin", "This is only a taste: your software will go much further"),
 }
 
 REASONS = [
@@ -228,4 +234,26 @@ ENTRANCE_CHIPS = [
     ("Logiciels de gestion", "Management software"),
     ("Applications", "Apps"),
     ("Intelligence artificielle", "Artificial intelligence"),
+]
+
+# Questions affichées sur l'accueil : les mots que les gens tapent dans Google, avec des réponses utiles.
+SEARCH_FAQ = [
+    ("Où trouver un développeur à Lomé ?", "Where can I find a developer in Lomé?",
+     "Dev.zak, c’est Oumate Razakou, développeur full stack à Lomé, au Togo. Il crée des sites web, des logiciels de gestion, des applications et des outils d’intelligence artificielle. Écrivez-lui sur WhatsApp au +228 92 10 19 69.",
+     "Dev.zak is Oumate Razakou, a full stack developer in Lomé, Togo. He builds websites, management software, apps and artificial intelligence tools. Message him on WhatsApp at +228 92 10 19 69."),
+    ("Qui peut créer un logiciel pour mon entreprise ?", "Who can build software for my business?",
+     "Dev.zak conçoit des logiciels sur mesure : stock, ventes, caisse, clients, réservations, employés, factures et rapports, sur ordinateur et sur téléphone, avec plusieurs postes reliés si nécessaire.",
+     "Dev.zak designs custom software: stock, sales, till, customers, bookings, staff, invoices and reports, on computer and phone, with several connected workstations when needed."),
+    ("Je cherche un créateur de site internet, que proposez-vous ?", "I need a website designer, what do you offer?",
+     "Site vitrine, site dynamique, boutique en ligne et application web, avec un affichage soigné sur téléphone, le référencement sur Google, l’hébergement et la maintenance.",
+     "Showcase sites, dynamic sites, online stores and web apps, with careful phone display, Google search optimisation, hosting and maintenance."),
+    ("Comment reconnaître un bon développeur ?", "How do I recognise a good developer?",
+     "Il écoute votre besoin avant de coder, explique sans jargon, montre un aperçu avant la livraison, détaille son devis et reste joignable ensuite. Posez ces questions avant de vous engager.",
+     "A good developer listens before coding, explains without jargon, shows a preview before delivery, gives a detailed quote and stays reachable afterwards. Ask about this before you commit."),
+    ("Travaillez-vous avec des clients hors du Togo ?", "Do you work with clients outside Togo?",
+     "Oui. Le travail peut se faire entièrement à distance, par WhatsApp, e-mail ou appel vidéo, en français comme en anglais.",
+     "Yes. The work can be done fully remotely, over WhatsApp, email or video call, in French or English."),
+    ("Proposez-vous des services de data analyst et d’intelligence artificielle ?", "Do you offer data analysis and artificial intelligence services?",
+     "Oui : nettoyage et analyse de données, tableaux de bord, prévisions et entraînement de modèles. Oumate Razakou suit une formation en Intelligence Artificielle et Big Data.",
+     "Yes: data cleaning and analysis, dashboards, forecasts and model training. Oumate Razakou is studying Artificial Intelligence and Big Data."),
 ]

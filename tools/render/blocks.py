@@ -66,6 +66,7 @@ def demo(page, domain_id="commerce", level=2):
     texts = {key: page.pick(pair) for key, pair in site.DEMO_TEXT.items()}
     data = {"locale": page.lang, "start": domain_id, "texts": texts, "presets": presets}
     body = f"""{heading(page.t('demo_title'), page.t('demo_text'), level)}
+<p class="demo__preview"><strong>{esc(page.t("demo_preview_title"))}</strong> {esc(page.t("demo_preview_text"))}</p>
 <div class="demo" data-demo><noscript><p>{esc(page.t('demo_note'))}</p></noscript></div>
 <p class="demo__note">{esc(page.t('demo_note'))}</p>
 {json_script('demo-data', data)}"""

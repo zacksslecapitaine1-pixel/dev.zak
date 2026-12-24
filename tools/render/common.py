@@ -52,7 +52,7 @@ class Page:
 
     def asset(self, target):
         # Le numéro force le navigateur à reprendre la nouvelle version au lieu de celle gardée en mémoire.
-        version = {"css/demo.css": "?v=2", "js/demo/main.js": "?v=2"}.get(target, "")
+        version = {"css/demo.css": "?v=3", "js/demo/main.js": "?v=3"}.get(target, "")
         return posixpath.relpath(target, posixpath.dirname(self.output) or ".") + version
 
     def link(self, target, translated=True):
